@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     optimizePackageImports: ["lucide-react", "react-icons"],
+    agentUpgrade: "security",
   },
   images: {
     formats: ["image/avif", "image/webp"],
