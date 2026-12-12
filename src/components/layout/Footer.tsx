@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { socialLinks } from "@/lib/social-links";
 
 export default function Footer() {
@@ -18,7 +20,10 @@ export default function Footer() {
           ))}
         </nav>
         <p className="p-3 text-base text-zinc-400">
-          © {new Date().getFullYear()} Liao Yizhe
+          © {new Date().getFullYear()} Liao Yizhe ·{" "}
+          <Link href="/privacy" className="transition hover:text-zinc-600">
+            Privacy
+          </Link>
         </p>
     </footer>
   );
