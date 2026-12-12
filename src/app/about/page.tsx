@@ -50,19 +50,19 @@ export default function About() {
 
           <SectionDivider />
 
-          <AnimatedSection delay={0.08}>
+          <AnimatedSection className="motion-safe:delay-60">
             <InfoCards />
           </AnimatedSection>
 
           <SectionDivider />
 
-          <AnimatedSection delay={0.14}>
+          <AnimatedSection className="motion-safe:delay-120">
             <ExperienceSection />
           </AnimatedSection>
 
           <SectionDivider />
 
-          <AnimatedSection delay={0.18}>
+          <AnimatedSection className="motion-safe:delay-180">
             <AwardsSection />
           </AnimatedSection>
         </SectionContainer>

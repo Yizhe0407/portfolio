@@ -31,7 +31,7 @@ export default function LatestProjectsSection() {
 
       <div className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-2">
         {latestProjects.map((project, index) => (
-          <AnimatedSection key={project.id} delay={index * 0.08}>
+          <AnimatedSection key={project.id} className={index > 0 ? "motion-safe:delay-80" : undefined}>
             <ProjectCard project={project} onOpen={openProject} />
           </AnimatedSection>
         ))}

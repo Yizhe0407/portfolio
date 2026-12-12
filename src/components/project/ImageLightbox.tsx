@@ -66,7 +66,7 @@ function LightboxContent({
   return (
     <DialogPrimitive.Content
       onKeyDown={handleKeyDown}
-      className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-50 flex w-[min(calc(100vw-2rem),calc((100dvh-11rem)*16/9))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 outline-none duration-200"
+      className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-safe:data-[state=closed]:zoom-out-95 motion-safe:data-[state=open]:zoom-in-95 fixed top-1/2 left-1/2 z-50 flex w-[min(calc(100vw-2rem),calc((100dvh-11rem)*16/9))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 outline-none duration-200"
     >
       <DialogTitle className="sr-only">{title}</DialogTitle>
 

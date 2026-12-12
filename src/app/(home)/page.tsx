@@ -68,7 +68,7 @@ export default function Home() {
           </AnimatedSection>
         </SectionContainer>
 
-        <AnimatedSection delay={0.1}>
+        <AnimatedSection className="motion-safe:delay-100">
           <Container noPadding>
             <section className="relative">
               <HeroCarousel />
@@ -78,11 +78,9 @@ export default function Home() {
 
         <PageDivider />
 
-        <AnimatedSection>
-          <SectionContainer className="flex flex-col gap-10 sm:gap-12">
-            <LatestProjects />
-          </SectionContainer>
-        </AnimatedSection>
+        <SectionContainer className="flex flex-col gap-10 sm:gap-12">
+          <LatestProjects />
+        </SectionContainer>
       </main>
     </div>
   );

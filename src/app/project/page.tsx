@@ -1,6 +1,7 @@
 import PageDivider from "@/components/layout/PageDivider";
 import SectionContainer from "@/components/layout/SectionContainer";
 import SectionDivider from "@/components/layout/SectionDivider";
+import AnimatedSection from "@/components/ui/AnimatedSection";
 import ProjectsSection from "./_components/ProjectsSection";
 import type { Metadata } from "next";
 import { buildBreadcrumbJsonLd } from "@/lib/metadata";
@@ -39,15 +40,17 @@ export default function Project() {
         <PageDivider />
 
         <SectionContainer className="flex flex-col gap-10 sm:gap-12">
-          <section className="space-y-4 sm:space-y-5">
-            <h1 className="text-3xl font-semibold text-zinc-900 sm:text-4xl">
-              Project
-            </h1>
-            <p className="text-sm leading-7 text-zinc-500 sm:text-base">
-              Industry-academia collaborations, a graduation project, and side
-              projects I&apos;ve built, newest first.
-            </p>
-          </section>
+          <AnimatedSection>
+            <section className="space-y-4 sm:space-y-5">
+              <h1 className="text-3xl font-semibold text-zinc-900 sm:text-4xl">
+                Project
+              </h1>
+              <p className="text-sm leading-7 text-zinc-500 sm:text-base">
+                Industry-academia collaborations, a graduation project, and side
+                projects I&apos;ve built, newest first.
+              </p>
+            </section>
+          </AnimatedSection>
 
           <SectionDivider />
 

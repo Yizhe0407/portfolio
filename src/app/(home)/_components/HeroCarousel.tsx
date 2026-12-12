@@ -1,4 +1,7 @@
+"use client";
+
 import Marquee from "react-fast-marquee";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { sora } from "@/lib/fonts";
 import { IconType } from "react-icons";
 import {
@@ -63,8 +66,16 @@ function MarqueeRow({
   direction: "left" | "right";
   speed: number;
 }) {
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
   return (
-    <Marquee direction={direction} speed={speed} gradient={false} autoFill>
+    <Marquee
+      direction={direction}
+      speed={speed}
+      gradient={false}
+      autoFill
+      play={!reduceMotion}
+    >
       <div className="flex gap-8 pr-8">
         {items.map(({ label, Icon, color }) => (
           <div

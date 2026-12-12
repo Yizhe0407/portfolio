@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, useMotionValue } from "framer-motion";
+import { animate, useMotionValue, useReducedMotion } from "framer-motion";
 
 const SCROLL_THRESHOLD = 60;
 
@@ -12,9 +12,12 @@ export function useNavbarScroll() {
   const directionChangeY = useRef(0);
   const lastDelta = useRef(0);
   const lastScrollY = useRef(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const spring = { type: "spring", stiffness: 300, damping: 30 } as const;
+    const spring = reduceMotion
+      ? { duration: 0 }
+      : ({ type: "spring", stiffness: 300, damping: 30 } as const);
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
@@ -54,7 +57,7 @@ export function useNavbarScroll() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [opacityVal, yVal]);
+  }, [opacityVal, yVal, reduceMotion]);
 
   return { yVal, opacityVal };
 }

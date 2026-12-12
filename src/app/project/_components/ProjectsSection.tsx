@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "framer-motion";
 import ProjectCard from "@/components/project/ProjectCard";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { useProjectDialog } from "@/hooks/use-project-dialog";
@@ -50,7 +49,7 @@ export default function ProjectsSection() {
 
   return (
     <>
-      <AnimatedSection>
+      <AnimatedSection className="flex flex-col gap-10 motion-safe:delay-60 sm:gap-12">
         <div className="flex flex-wrap gap-2 pb-2">
           {visibleTags.map((tag) => (
             <button
@@ -78,36 +77,30 @@ export default function ProjectsSection() {
             </button>
           ) : null}
         </div>
-      </AnimatedSection>
 
-      <AnimatePresence mode="popLayout">
-        {filtered.length === 0 ? (
-          <motion.p
-            key="empty"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="py-16 text-center text-sm text-zinc-400"
-          >
-            No projects found for &ldquo;{activeTag}&rdquo;
-          </motion.p>
-        ) : (
-          <motion.div layout className="grid gap-5 lg:grid-cols-2">
-            {filtered.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProjectCard project={project} onOpen={openProject} titleAs="h2" />
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* 換標籤時用 key 重新掛載來淡入，不做位移動畫，卡片才不會互相飛越 */}
+        <div
+          key={activeTag}
+          className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
+        >
+          {filtered.length === 0 ? (
+            <p className="py-16 text-center text-sm text-zinc-400">
+              No projects found for &ldquo;{activeTag}&rdquo;
+            </p>
+          ) : (
+            <div className="grid gap-5 lg:grid-cols-2">
+              {filtered.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onOpen={openProject}
+                  titleAs="h2"
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </AnimatedSection>
 
       <ProjectDialog
         open={open}
