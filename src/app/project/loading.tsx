@@ -26,10 +26,10 @@ export default function Loading() {
             ))}
           </div>
 
-          <div className="flex flex-col gap-6 sm:gap-8">
-            <ProjectCardSkeleton />
-            <ProjectCardSkeleton />
-            <ProjectCardSkeleton />
+          <div className="grid gap-5 lg:grid-cols-2">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <ProjectCardSkeleton key={index} />
+            ))}
           </div>
         </SectionContainer>
       </main>

@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 
 export const dashColor = "rgba(161, 161, 170, 0.8)";
 
-/** Builds a `repeating-linear-gradient` dashed-rule background, shared by every dashed-rail echo across the site. */
 export function dashedRuleStyle(
   color: string,
   dashLength: number,
@@ -21,10 +20,6 @@ type SectionDividerProps = {
   nodeSize?: number;
 };
 
-/**
- * In-page echo of the site's dashed side rails: a thin dashed rule capped
- * with rounded-square nodes, used to separate sections within a container.
- */
 export default function SectionDivider({
   className,
   nodeSize = 12,

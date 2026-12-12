@@ -1,8 +1,7 @@
 import { Pacifico, Sora } from "next/font/google";
 import localFont from "next/font/local";
 
-// 自架而非 next/font/google：Comic Relief 不在 Next 內建度量表，
-// google 版產生不了尺寸校正 fallback；localFont 直接讀檔算度量
+// Comic Relief 不在 next/font/google 的字型度量表，用 Google 版會缺少 fallback 尺寸校正，所以自架
 export const comicRelief = localFont({
   src: [
     { path: "../assets/fonts/comic-relief-400.woff2", weight: "400" },
@@ -12,7 +11,7 @@ export const comicRelief = localFont({
   variable: "--font-comic-relief",
 });
 
-// 子集化字型，新增中文內容後執行 pnpm subset-font 重產
+// 只含網站用到的中文字，新增中文內容後要執行 pnpm subset-font，否則新字會缺字
 export const openHuninn = localFont({
   src: "../assets/fonts/jf-openhuninn-2.1.subset.woff2",
   display: "swap",

@@ -11,7 +11,6 @@ export function useCopyToClipboard(resetDelay = 2000) {
       setCopied(true);
       setTimeout(() => setCopied(false), resetDelay);
     } catch {
-      // Copy failed (e.g. permissions denied or insecure context)
     }
   };
 

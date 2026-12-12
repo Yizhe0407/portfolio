@@ -36,7 +36,6 @@ export default function Home() {
         <PageDivider />
 
         <SectionContainer className="flex flex-col">
-          {/* Hero Content */}
           <AnimatedSection>
             <section className="relative z-10 flex flex-col items-start gap-7">
               <div className="relative h-33 w-33 overflow-hidden rounded-full border border-zinc-200 bg-white">
@@ -59,8 +58,8 @@ export default function Home() {
                   Full-Stack Developer
                 </h1>
                 <p className="max-w-xl text-sm leading-6 text-zinc-500 sm:text-base">
-                  Building end-to-end solutions with modern tech stacks.<br />
-                  From database architecture to seamless user interfaces.
+                  Building end-to-end products, from web platforms to speech AI.<br />
+                  Focused on bringing LLM applications into real-world use.
                 </p>
               </div>
 
@@ -71,7 +70,6 @@ export default function Home() {
 
         <AnimatedSection delay={0.1}>
           <Container noPadding>
-            {/* Hero Slider */}
             <section className="relative">
               <HeroCarousel />
             </section>

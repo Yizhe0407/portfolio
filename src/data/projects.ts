@@ -4,27 +4,91 @@ export type Project = {
   yearMonth: string;
   summary: string;
   about: string;
+  highlights?: string[];
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
-  // Use a 3:2 cover image. Ideal: 1600x1067px. Minimum: 1200x800px.
+  // 封面與圖庫一律 16:9（建議 1920×1080）。換圖要改檔名，Next 圖片快取以網址為準，同名會顯示舊圖
   imageSrc?: string;
   imageAlt?: string;
+  gallery?: ProjectImage[];
   featured?: boolean;
 };
 
+export type ProjectImage = {
+  src: string;
+  alt: string;
+};
+
 export const projects: Project[] = [
+  {
+    id: "taiwanese-voice-bus-assistant",
+    title: "台語即時語音公車助理",
+    yearMonth: "2026-09",
+    summary:
+      "AI 模型全在本機運作的台語語音公車助理，長者在站牌前用台語提問，系統以台語語音回答到站資訊。",
+    about:
+      "為雲林縣公車站牌資訊服務機打造的台語語音助理，讓不習慣用手機的長者直接用台語問公車多久到站。語音辨識、語言模型與語音合成全部在本機運作，不使用雲端 AI 服務。",
+    highlights: [
+      "以華語預訓練模型微調 Piper，訓練出台語語音合成模型",
+      "到站資訊一律由 LLM 呼叫交通部 TDX 查詢，不讓模型自己編，辨識錯的路線號與站名也會自動修正",
+      "支援在系統播報途中直接插話",
+      "另有即時到站看板，以及結合 OpenTripPlanner 與 MOOVO 公共自行車站點的地圖路線規劃",
+    ],
+    tech: ["PyTorch", "Piper (VITS)", "Qwen3.5-4B", "FastAPI", "Vue", "WebRTC", "OpenTripPlanner"],
+    githubUrl: "https://github.com/Yizhe0407/taigi-agent",
+    imageSrc: "/projects/taigi-home-16x9.jpg",
+    imageAlt: "Kiosk 首頁：下一班車與本站今日班次",
+    gallery: [
+      { src: "/projects/taigi-voice-16x9.jpg", alt: "與數位站務員小芸語音對話的畫面" },
+      { src: "/projects/taigi-plan-16x9.jpg", alt: "地圖路線規劃與 MOOVO 公共自行車站點" },
+    ],
+    featured: true,
+  },
+  {
+    id: "dam-digital-asset-management",
+    title: "DAM 數位資產管理系統",
+    yearMonth: "2026-12",
+    summary:
+      "產學合作的企業圖片資產管理平台，整合多模態 LLM 自動標註屬性、AI 圖像生成與用量成本追蹤。",
+    about:
+      "與企業產學合作、由我擔任主要開發者的內部圖片資產管理系統。多模態 LLM 依屬性字典自動標註每張圖片，設計師可用參考圖生成新圖，或圈選區域局部修改。另有資料夾逐層權限、兩步驟驗證（TOTP），以及含屬性資料的 ZIP 背景打包下載。",
+    highlights: [
+      "AI 局部修圖：以筆刷圈選區域並描述要改的內容，原圖保留在版本紀錄中可隨時切回",
+      "以 SSE 即時同步多人操作，只推送使用者有權限看到的資料夾",
+      "圖片辨識與生成交給背景佇列處理，伺服器中途當機也不會漏掉工作；AI 服務限流時會自動暫停並恢復",
+      "AI 辨識與生成可分別切換 OpenAI、Gemini，後台依模型單價統計每日成本",
+      "屬性字典以 Excel 匯入並分版本發布，每張圖片的屬性修改都可對照前後差異",
+    ],
+    tech: ["React", "Fastify", "PostgreSQL", "Drizzle ORM", "BullMQ", "Redis", "OpenAI", "Gemini", "Playwright", "Grafana", "Docker"],
+    imageSrc: "/projects/dam-library-16x9.webp",
+    imageAlt: "圖片庫：資料夾樹、群組與圖片格狀檢視",
+    gallery: [
+      { src: "/projects/dam-details-16x9.webp", alt: "圖片詳情：AI 依屬性字典自動填寫的屬性" },
+      { src: "/projects/dam-generation-16x9.webp", alt: "AI 圖像生成：選參考圖、輸入提示詞並產生多張結果" },
+      { src: "/projects/dam-region-edit-16x9.webp", alt: "AI 局部修圖：圈選區域並描述要改的內容" },
+      { src: "/projects/dam-schema-16x9.webp", alt: "屬性字典的版本管理與發布" },
+      { src: "/projects/dam-ai-cost-16x9.webp", alt: "AI 用量與每日成本統計" },
+    ],
+    featured: true,
+  },
   {
     id: "e-portfolios-in-health-profession-education",
     title: "健康照護整合學習歷程平台",
     yearMonth: "2026-02",
     summary:
-      "基於 Next.js 15、Express、Prisma 與 MySQL 的健康照護整合學習歷程平台，整合驗證、物件儲存與容器化部署。",
+      "與聯新醫院產學合作的醫療教育學習平台，涵蓋課程、測驗、問卷與 EPA、Mini-CEX 臨床技能評量。",
     about:
-      "健康照護整合學習歷程平台是一套以 Next.js 15、Express、Prisma 與 MySQL 建置的 Monorepo 全端系統，透過 pnpm workspaces 管理多套件依賴。系統採用 Repository 模式與 Zod 雙層驗證，並整合 MinIO 物件儲存與 Docker-compose 進行高可用性容器化部署。專案遵循 Conventional Commits 與嚴格的 TypeScript 規範，並獨立設計包含測驗、問卷及醫療能力認證 (EPA) 的完整教學模組。",
-    tech: ["Next.js 15", "Express", "Prisma", "MySQL", "Zod", "MinIO", "Docker"],
+      "與聯新醫院產學合作的醫療教育訓練平台，涵蓋課程、測驗、問卷、EPA 與 Mini-CEX 臨床技能評量、點名與數位證書，由兩人團隊開發。",
+    highlights: [
+      "建立 monorepo 並將全專案遷移到 TypeScript，前後端共用 Zod 驗證",
+      "改用 httpOnly Cookie 驗證並加密個資欄位，上線前依程式碼稽核修補安全問題",
+      "導入 Redis 快取、分散式鎖與跨實例限流",
+      "開發邀請註冊、成績管理、資料匯出與 PDF 證書批次發證，以 Nginx、MinIO 與 Docker 部署",
+    ],
+    tech: ["Next.js", "Express", "Prisma", "MySQL", "Redis", "Zod", "MinIO", "Docker"],
     liveUrl: "https://www.ennova.today/mls",
-    imageSrc: "https://portfolio-img.yizhe.dev/ennova.png",
+    imageSrc: "/projects/ennova-16x9.webp",
     featured: true,
   },
   {
@@ -32,9 +96,9 @@ export const projects: Project[] = [
     title: "Mega Line Reserve",
     yearMonth: "2026-01",
     summary:
-      "一個基於 LINE LIFF 的現代化預約與管理系統。專為提升商家預約效率與顧客體驗而設計。",
+      "基於 LINE LIFF 的預約管理系統，顧客在 LINE 內預約，商家在後台管理時段。",
     about:
-      "Mega Line Reserve 是一個整合 LINE LIFF 的現代化預約管理平台。本專案的核心目標是簡化預約流程，透過自動化通知與直覺的後端介面，讓商家能更高效地管理營業時段與資源調配。從資料庫設計到 Docker 部署，這是我對全端技術整合與 O2O 應用場景的一次深入實踐。",
+      "整合 LINE LIFF 的預約管理平台。顧客在 LINE 內完成預約並收到自動通知，商家在後台管理營業時段與資源。",
     tech: ["Next.js", "MySQL", "Docker", "Node.js"],
     githubUrl: "https://github.com/Yizhe0407/mega-line-reserve",
     liveUrl: "https://mega.yizhe.dev",
@@ -45,9 +109,9 @@ export const projects: Project[] = [
     id: "skynet",
     title: "SkyNet",
     yearMonth: "2024-06",
-    summary: "可以客製化氣象列表，提供每日天氣預報。",
+    summary: "自訂關注地區的天氣清單，查看每日天氣預報。",
     about:
-      "一個為氣象愛好者設計的平台，提供客製化的氣象列表和每日天氣預報。界面簡潔直觀，並根據個人需求調整顯示內容。",
+      "可自訂關注地區的天氣清單，查看各地每日天氣預報。",
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Clerk"],
     githubUrl: "https://github.com/Yizhe0407/SkyNet",
     liveUrl: "https://sky-net-steel.vercel.app/",

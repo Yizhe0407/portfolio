@@ -63,7 +63,7 @@ export default function Loading() {
             </div>
           </section>
 
-          <div className="flex flex-col gap-8">
+          <div className="grid gap-5 lg:grid-cols-2">
             <ProjectCardSkeleton />
             <ProjectCardSkeleton />
           </div>

@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Yizhe",
   title: "Yizhe | Portfolio",
   description:
-    "Full-stack developer focused on building end-to-end products with modern web technologies, from system design to polished interfaces.",
+    "Full-stack developer building end-to-end products and bringing speech AI and LLM applications into real-world use.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl,
   ogImage: "/opengraph-image",
   locale: "zh_TW",
@@ -15,6 +15,8 @@ export const siteConfig = {
     "Web Developer",
     "Next.js",
     "React",
+    "LLM",
+    "Speech AI",
     "TypeScript",
     "Portfolio",
   ],

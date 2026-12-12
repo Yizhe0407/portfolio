@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { Github, Globe2, X } from "lucide-react";
+import { ScrollArea } from "radix-ui";
 
 import { Badge } from "@/components/ui/badge";
 import { outlineButtonVariants } from "@/components/ui/button";
@@ -14,9 +14,8 @@ import {
   DrawerContent,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import SectionDivider from "@/components/layout/SectionDivider";
+import ProjectGallery from "@/components/project/ProjectGallery";
 import type { Project } from "@/data/projects";
 
 const closeButtonClassName =
@@ -28,24 +27,7 @@ type ProjectDialogProps = {
   onClose: () => void;
 };
 
-function ProjectEyebrowTitle({
-  title,
-  as: TitleComponent,
-}: {
-  title: string;
-  as: typeof DialogTitle | typeof DrawerTitle;
-}) {
-  return (
-    <>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
-        Project
-      </p>
-      <TitleComponent className="text-xl font-semibold text-zinc-900 sm:text-2xl">
-        {title}
-      </TitleComponent>
-    </>
-  );
-}
+const titleClassName = "text-xl font-semibold text-zinc-900 sm:text-2xl";
 
 export default function ProjectDialog({
   project,
@@ -55,22 +37,6 @@ export default function ProjectDialog({
   const isDesktop = useMediaQuery("(min-width: 640px)");
 
   if (!project) return null;
-
-  const imageContent = project.imageSrc ? (
-    <div className="relative aspect-3/2 w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100">
-      <Image
-        src={project.imageSrc}
-        alt={project.imageAlt ?? project.title}
-        fill
-        sizes="(min-width: 1024px) 520px, 100vw"
-        className="object-cover"
-      />
-    </div>
-  ) : (
-    <div className="flex aspect-3/2 w-full items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-100 text-xs font-semibold text-zinc-400">
-      Project Image
-    </div>
-  );
 
   const hasGithubLink = Boolean(project.githubUrl);
   const hasLiveLink = Boolean(project.liveUrl);
@@ -108,11 +74,18 @@ export default function ProjectDialog({
         <h4 className="text-sm font-semibold text-zinc-900 sm:text-base">
           About the Project
         </h4>
-        <ScrollArea className="w-full sm:h-[12.25rem] sm:pr-3">
+        <div>
           <p className="text-sm leading-7 text-zinc-500 sm:text-base">
             {project.about}
           </p>
-        </ScrollArea>
+          {project.highlights?.length ? (
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-6 text-zinc-500">
+              {project.highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -126,15 +99,22 @@ export default function ProjectDialog({
   );
 
   const projectBody = (
-    <div className="max-h-[75vh] overflow-y-auto px-5 pb-6 pt-5 sm:px-6">
-      <div className="flex flex-col gap-5 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:gap-6">
-        <div className="flex flex-col gap-4">
-          {imageContent}
+    <ScrollArea.Root type="scroll" className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <ScrollArea.Viewport className="min-h-0 flex-1">
+        <div className="flex flex-col gap-5 px-5 pb-6 sm:gap-6 sm:px-6">
+          <ProjectGallery key={project.id} project={project} />
+          {projectDetails}
           {actionButtons}
         </div>
-        {projectDetails}
-      </div>
-    </div>
+      </ScrollArea.Viewport>
+      {/* 底部留一個圓角的高度，捲軸才不會超出 Dialog 的圓角 */}
+      <ScrollArea.Scrollbar
+        orientation="vertical"
+        className="mr-1 mb-[var(--dialog-radius)] flex w-2.5 touch-none p-0.5 select-none data-[state=hidden]:animate-out data-[state=hidden]:fade-out-0 data-[state=visible]:animate-in data-[state=visible]:fade-in-0"
+      >
+        <ScrollArea.Thumb className="relative flex-1 rounded-full bg-zinc-300" />
+      </ScrollArea.Scrollbar>
+    </ScrollArea.Root>
   );
 
   const handleOpenChange = (value: boolean) => {
@@ -145,19 +125,16 @@ export default function ProjectDialog({
     return (
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
-          className="sm:max-w-3xl rounded-3xl p-0"
+          className="flex max-h-[85dvh] flex-col gap-0 rounded-[var(--dialog-radius)] p-0 [--dialog-radius:1.5rem] sm:max-w-[min(48rem,100%_-_2rem)]"
           showCloseButton={false}
         >
-          <div className="flex items-start justify-between gap-4 px-5 pb-3 pt-[18px] sm:px-6 sm:pb-3.5 sm:pt-5">
-            <div className="min-w-0 flex-1">
-              <ProjectEyebrowTitle title={project.title} as={DialogTitle} />
-            </div>
+          <div className="flex shrink-0 items-center justify-between gap-4 px-5 pb-4 pt-5 sm:px-6">
+            <DialogTitle className={titleClassName}>{project.title}</DialogTitle>
             <DialogClose className={closeButtonClassName}>
               <X size={18} />
               <span className="sr-only">Close</span>
             </DialogClose>
           </div>
-          <SectionDivider className="mx-5 h-3 sm:mx-6" nodeSize={11} />
           {projectBody}
         </DialogContent>
       </Dialog>
@@ -167,8 +144,8 @@ export default function ProjectDialog({
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
       <DrawerContent className="p-0">
-        <div className="px-5 pb-1.5 pt-2">
-          <ProjectEyebrowTitle title={project.title} as={DrawerTitle} />
+        <div className="shrink-0 px-5 pb-4 pt-3">
+          <DrawerTitle className={titleClassName}>{project.title}</DrawerTitle>
         </div>
         {projectBody}
       </DrawerContent>

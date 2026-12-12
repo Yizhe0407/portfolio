@@ -4,10 +4,11 @@ import "./globals.css";
 import { comicRelief, openHuninn } from "@/lib/fonts";
 import Navbar from "@/components/layout/Navbar";
 import DashedFrame from "@/components/layout/DashedFrame";
+import { zeroRightClassName } from "react-remove-scroll-bar/constants";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/site";
 
-// viewport-fit=cover 讓 env(safe-area-inset-*) 在 iOS 取得實際值（瀏海/Home indicator）
+// Footer 與 Drawer 用 env(safe-area-inset-bottom)，需要 viewport-fit=cover 才有值
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -89,7 +90,8 @@ export default function RootLayout({
       >
         <div className="relative min-h-screen">
           <DashedFrame />
-          <div className="fixed left-0 top-8 z-50 w-full">
+          {/* Dialog 鎖捲動時只補 body 的捲軸寬度，固定定位的 Navbar 要靠這個 class 才不會位移 */}
+          <div className={`fixed inset-x-0 top-8 z-50 ${zeroRightClassName}`}>
             <Navbar />
           </div>
           {children}

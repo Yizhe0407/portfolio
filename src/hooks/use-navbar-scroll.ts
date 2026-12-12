@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { animate, useMotionValue } from "framer-motion";
 
-// Minimum scroll distance after a direction change before hiding/showing the navbar
 const SCROLL_THRESHOLD = 60;
 
 export function useNavbarScroll() {
@@ -33,7 +32,6 @@ export function useNavbarScroll() {
         return;
       }
 
-      // Record Y whenever scroll direction changes
       if ((delta > 0 && lastDelta.current <= 0) || (delta < 0 && lastDelta.current >= 0)) {
         directionChangeY.current = currentScrollY;
       }

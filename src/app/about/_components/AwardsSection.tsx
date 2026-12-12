@@ -18,15 +18,13 @@ export default function AwardsSection() {
           <Fragment key={`${contest.year}-${contest.title}`}>
             {index > 0 ? <div className="h-px" style={dashRuleStyle} /> : null}
             <article>
-              <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="muted">{contest.year}</Badge>
-                  <h3 className="text-sm font-semibold text-zinc-900 sm:text-base">
-                    {contest.title}
-                  </h3>
-                </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="muted">{contest.year}</Badge>
                 <Badge variant="emerald">{contest.result}</Badge>
               </div>
+              <h3 className="mt-2 text-sm font-semibold text-zinc-900 sm:text-base">
+                {contest.title}
+              </h3>
               {contest.highlights?.length ? (
                 <div className="mt-3 flex flex-col gap-2.5 text-sm leading-6 text-zinc-600">
                   {contest.highlights.map((highlight) => (

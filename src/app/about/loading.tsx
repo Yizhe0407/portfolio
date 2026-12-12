@@ -38,7 +38,7 @@ function InfoCardSkeleton() {
 
 function SkillCardSkeleton() {
   return (
-    <section className={cardBase}>
+    <section className={`${cardBase} sm:col-span-2`}>
       <div className="flex items-center gap-2">
         <Skeleton className="h-4 w-4 rounded-sm" />
         <Skeleton className="h-5 w-16" />
@@ -46,8 +46,11 @@ function SkillCardSkeleton() {
 
       <div className="mt-3 space-y-4">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="space-y-2">
-            <Skeleton className="h-4 w-24" />
+          <div
+            key={index}
+            className="grid gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-center sm:gap-x-4"
+          >
+            <Skeleton className="h-4 w-20" />
             <div className="flex flex-wrap gap-2">
               {Array.from({ length: 4 }).map((_, chipIndex) => (
                 <Skeleton
@@ -108,13 +111,11 @@ function ExperienceItemSkeleton() {
 function ContestItemSkeleton() {
   return (
     <article className="rounded-2xl border border-zinc-200 bg-zinc-50/60 p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Skeleton className="h-7 w-16 rounded-full" />
-          <Skeleton className="h-5 w-44" />
-        </div>
-        <Skeleton className="h-8 w-28 rounded-2xl" />
+      <div className="flex items-center gap-2">
+        <Skeleton className="h-7 w-16 rounded-full" />
+        <Skeleton className="h-7 w-28 rounded-full" />
       </div>
+      <Skeleton className="mt-2 h-5 w-56" />
       <div className="mt-3 space-y-2">
         <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-[86%]" />
@@ -141,9 +142,7 @@ export default function Loading() {
             <div className="max-w-3xl space-y-3">
               <Skeleton className="h-4 w-full" />
               <Skeleton className="h-4 w-[96%]" />
-              <Skeleton className="h-4 w-[92%]" />
-              <Skeleton className="h-4 w-[84%]" />
-              <Skeleton className="h-4 w-[88%]" />
+              <Skeleton className="h-4 w-[60%]" />
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -153,10 +152,10 @@ export default function Loading() {
             </div>
           </section>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <InfoCardSkeleton />
-            <SkillCardSkeleton />
             <EducationCardSkeleton />
+            <SkillCardSkeleton />
           </div>
 
           <section className={cardBase}>

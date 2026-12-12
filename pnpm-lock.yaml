@@ -38,6 +38,9 @@ importers:
       react-icons:
         specifier: ^5.7.0
         version: 5.7.0(react@19.2.3)
+      react-remove-scroll-bar:
+        specifier: ^2.3.8
+        version: 2.3.8(@types/react@19.3.0)(react@19.2.3)
       tailwind-merge:
         specifier: ^3.7.0
         version: 3.7.0

@@ -3,19 +3,24 @@ import { sora } from "@/lib/fonts";
 import { IconType } from "react-icons";
 import {
   SiDocker,
+  SiDotnet,
+  SiFastify,
   SiFigma,
-  SiGit,
+  SiGrafana,
   SiJavascript,
   SiNextdotjs,
+  SiNginx,
   SiNodedotjs,
-  SiPostman,
+  SiPostgresql,
   SiProxmox,
+  SiPytorch,
   SiReact,
+  SiRedis,
   SiTailwindcss,
   SiTypescript,
   SiUbuntu,
+  SiVuedotjs,
 } from "react-icons/si";
-import { VscVscode } from "react-icons/vsc";
 
 type TechItem = {
   label: string;
@@ -23,23 +28,29 @@ type TechItem = {
   color: string;
 };
 
+// 上排是寫程式用的技術，依語言、前端、後端、AI 排；下排依設計、資料庫、部署、維運排
 const topRow: TechItem[] = [
-  { label: "Javascript", Icon: SiJavascript, color: "#F7DF1E" },
-  { label: "Typescript", Icon: SiTypescript, color: "#3178C6" },
-  { label: "Next.Js", Icon: SiNextdotjs, color: "#000000" },
-  { label: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
-  { label: "Node.Js", Icon: SiNodedotjs, color: "#339933" },
+  { label: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
+  { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
   { label: "React", Icon: SiReact, color: "#61DAFB" },
-  { label: "Git", Icon: SiGit, color: "#F05032" },
+  { label: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+  { label: "Vue", Icon: SiVuedotjs, color: "#4FC08D" },
+  { label: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
+  { label: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+  { label: "Fastify", Icon: SiFastify, color: "#000000" },
+  { label: "ASP.NET", Icon: SiDotnet, color: "#512BD4" },
+  { label: "PyTorch", Icon: SiPytorch, color: "#EE4C2C" },
 ];
 
 const bottomRow: TechItem[] = [
-  { label: "VS Code", Icon: VscVscode, color: "#007ACC" },
+  { label: "Figma", Icon: SiFigma, color: "#F24E1E" },
+  { label: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
+  { label: "Redis", Icon: SiRedis, color: "#FF4438" },
   { label: "Docker", Icon: SiDocker, color: "#2496ED" },
-  { label: "Postman", Icon: SiPostman, color: "#FF6C37" },
+  { label: "Nginx", Icon: SiNginx, color: "#009639" },
   { label: "Ubuntu", Icon: SiUbuntu, color: "#E95420" },
   { label: "Proxmox", Icon: SiProxmox, color: "#E57000" },
-  { label: "Figma", Icon: SiFigma, color: "#F24E1E" },
+  { label: "Grafana", Icon: SiGrafana, color: "#F46800" },
 ];
 
 

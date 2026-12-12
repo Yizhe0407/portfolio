@@ -38,13 +38,8 @@ const buttonVariants = cva(
   }
 )
 
-/**
- * Shared "outline pill" link/button look used across the site (CV, Contact,
- * View Projects, project card/dialog actions). Use with `cn()` on `<a>`/`<button>`
- * elements so the visual style stays in one place.
- */
 export const outlineButtonVariants = cva(
-  // after 偽元素垂直外擴觸控範圍至 ≥44px，不影響視覺尺寸
+  // after 往上下撐大點擊範圍到 44px，外觀尺寸不變
   "relative inline-flex w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 font-medium text-zinc-700 transition hover:-translate-y-0.5 hover:border-zinc-400 hover:text-zinc-900 after:absolute after:inset-x-0",
   {
     variants: {

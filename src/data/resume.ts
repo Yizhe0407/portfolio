@@ -27,11 +27,13 @@ export type ResumeEducation = {
   highlights: string[];
 };
 
+export const resumeCertifications: string[] = ["IPAS AI 應用規劃師（初級）"];
+
 export const resumeProfile: ResumeProfile = {
   name: "Liao Yizhe",
   title: "Full-stack Developer",
   summary:
-    "Driven by curiosity and a passion for technology, I am currently focusing on mastering frontend and backend development. I enjoy the process of exploring how different technologies work together and using code to bring creative ideas to life.",
+    "Full-stack developer with a growing focus on speech AI and LLM applications. I build systems end to end, from web platforms and industry-academia projects to a fully on-device Taiwanese voice assistant, and I care about getting AI out of the demo and into places where people actually use it.",
   email: "liaoyizhe75@gmail.com",
   phone: "+886-908-297-576",
   handle: "Yizhe0407",
@@ -39,19 +41,45 @@ export const resumeProfile: ResumeProfile = {
 
 export const resumeSkills: ResumeSkillGroup[] = [
   {
-    title: "Core Skills",
-    skills: ["Next.js", "Node.js", "Docker", "Git", "Proxmox", "Linux"],
+    title: "Full-stack",
+    skills: [
+      "TypeScript",
+      "C#",
+      "React",
+      "Next.js",
+      "Vue",
+      "Express",
+      "Fastify",
+      "ASP.NET Core",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    title: "AI / ML",
+    skills: ["LLM / RAG", "STT / TTS", "PyTorch"],
+  },
+  {
+    title: "DevOps",
+    skills: ["Docker", "Linux", "IIS", "Grafana", "Proxmox"],
   },
 ];
 
 export const resumeExperience: ResumeExperience[] = [
   {
+    role: "軟體工程實習生",
+    org: "新加坡商鈦坦科技 Titansoft",
+    period: "2026.07 - 2027.06",
+    highlights: [
+      "以 Scrum 與團隊協作開發公司內部系統（ASP.NET、Vue），並負責 Issue 排解與日常維運。",
+    ],
+  },
+  {
     role: "網管小組 副組長",
     org: "國立雲林科技大學",
-    period: "2025-2026",
+    period: "2025.08 - 2026.07",
     highlights: [
-      "系統維運：負責全校宿舍區網路設備維護與故障排除，確保住宿生網路服務之穩定性與高可用性。",
-      "組織管理：領導跨組別團隊進行定期技術培訓與社課，負責協調文書、器材、總務及系統教學組之分工合作。",
+      "帶領團隊維護 2000 多名住宿生的宿舍網路，負責斷線排查與設備維護，並主導全宿舍設備汰換。",
+      "負責團隊的技術培訓與社課。",
     ],
   },
 ];

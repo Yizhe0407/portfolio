@@ -9,7 +9,6 @@ import { useProjectDialog } from "@/hooks/use-project-dialog";
 import { cn } from "@/lib/utils";
 import { projects } from "@/data/projects";
 
-// Dialog 開啟前不需要，延遲載入讓 dialog/drawer 相依移出首載 bundle
 const ProjectDialog = dynamic(
   () => import("@/components/project/ProjectDialog"),
   { ssr: false }
@@ -17,24 +16,32 @@ const ProjectDialog = dynamic(
 
 const ALL = "All";
 
-const allTags = [
-  ALL,
-  ...Array.from(
-    new Set(
-      [...projects]
-        .sort((a, b) => b.yearMonth.localeCompare(a.yearMonth))
-        .flatMap((p) => p.tech)
-    )
-  ),
-];
+const sortedProjects = [...projects].sort((a, b) =>
+  b.yearMonth.localeCompare(a.yearMonth)
+);
+
+const tagCounts = new Map<string, number>();
+for (const tag of sortedProjects.flatMap((p) => p.tech)) {
+  tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+}
+
+const tagsByCount = [...tagCounts.entries()].sort(([, a], [, b]) => b - a);
+const sharedTags = tagsByCount.filter(([, count]) => count > 1).map(([tag]) => tag);
+const otherTags = tagsByCount.filter(([, count]) => count === 1).map(([tag]) => tag);
+
+const chipClassName =
+  "rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors";
+const idleChipClassName =
+  "border-zinc-200 bg-white text-zinc-500 hover:border-zinc-400 hover:text-zinc-700";
 
 export default function ProjectsSection() {
   const { activeProject, open, openProject, closeProject } = useProjectDialog();
   const [activeTag, setActiveTag] = useState(ALL);
+  const [showAllTags, setShowAllTags] = useState(false);
 
-  const sortedProjects = [...projects].sort((a, b) =>
-    b.yearMonth.localeCompare(a.yearMonth)
-  );
+  const visibleTags = showAllTags
+    ? [ALL, ...sharedTags, ...otherTags]
+    : [ALL, ...sharedTags, ...(otherTags.includes(activeTag) ? [activeTag] : [])];
 
   const filtered =
     activeTag === ALL
@@ -45,21 +52,31 @@ export default function ProjectsSection() {
     <>
       <AnimatedSection>
         <div className="flex flex-wrap gap-2 pb-2">
-          {allTags.map((tag) => (
+          {visibleTags.map((tag) => (
             <button
               key={tag}
               type="button"
               onClick={() => setActiveTag(tag)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors",
+                chipClassName,
                 activeTag === tag
                   ? "border-zinc-400 bg-zinc-200 text-zinc-900 font-bold"
-                  : "border-zinc-200 bg-white text-zinc-500 hover:border-zinc-400 hover:text-zinc-700"
+                  : idleChipClassName
               )}
             >
               {tag}
             </button>
           ))}
+          {otherTags.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowAllTags((value) => !value)}
+              aria-expanded={showAllTags}
+              className={cn(chipClassName, idleChipClassName, "border-dashed")}
+            >
+              {showAllTags ? "Less" : `More (${otherTags.length})`}
+            </button>
+          ) : null}
         </div>
       </AnimatedSection>
 
@@ -75,7 +92,7 @@ export default function ProjectsSection() {
             No projects found for &ldquo;{activeTag}&rdquo;
           </motion.p>
         ) : (
-          <motion.div layout className="flex flex-col gap-6 sm:gap-8">
+          <motion.div layout className="grid gap-5 lg:grid-cols-2">
             {filtered.map((project, index) => (
               <motion.div
                 key={project.id}

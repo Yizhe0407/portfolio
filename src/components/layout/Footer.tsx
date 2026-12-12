@@ -17,8 +17,8 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-        <p className="text-base p-3 text-zinc-400">
-          Copyright © {new Date().getFullYear()} Liao Yizhe - All rights reserved
+        <p className="p-3 text-base text-zinc-400">
+          © {new Date().getFullYear()} Liao Yizhe
         </p>
     </footer>
   );

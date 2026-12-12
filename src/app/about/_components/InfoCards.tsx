@@ -3,8 +3,14 @@ import { Github, GraduationCap, Mail, MapPin, Phone, Sparkles } from "lucide-rea
 import { Badge } from "@/components/ui/badge";
 import { socialIconButtonVariants } from "@/components/ui/SocialIconButton";
 import CopyField from "@/components/resume/CopyField";
-import { resumeEducation, resumeProfile, resumeSkills } from "@/data/resume";
+import {
+  resumeCertifications,
+  resumeEducation,
+  resumeProfile,
+  resumeSkills,
+} from "@/data/resume";
 import { socialLinks } from "@/lib/social-links";
+import { cn } from "@/lib/utils";
 
 export const cardBase = "rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5";
 
@@ -66,14 +72,17 @@ function ProfileCard() {
 
 function SkillsCard() {
   return (
-    <section className={cardBase}>
+    <section className={cn(cardBase, "sm:col-span-2")}>
       <div className="flex items-center gap-2 text-base font-semibold text-zinc-900">
         <Sparkles size={16} className="text-zinc-700" />
         Skills
       </div>
       <div className="mt-3 space-y-3">
         {resumeSkills.map((group) => (
-          <div key={group.title} className="space-y-2">
+          <div
+            key={group.title}
+            className="grid gap-2 sm:grid-cols-[6rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-4"
+          >
             <p className="text-sm font-semibold text-zinc-700">
               {group.title}
             </p>
@@ -118,16 +127,26 @@ function EducationCard() {
           </div>
         ))}
       </div>
+      {resumeCertifications.length > 0 ? (
+        <div className="mt-4 space-y-2 border-t border-zinc-200 pt-4">
+          <p className="text-sm font-semibold text-zinc-800">Certifications</p>
+          <ul className="list-disc space-y-1 pl-5 text-xs leading-6 text-zinc-500">
+            {resumeCertifications.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }
 
 export default function InfoCards() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       <ProfileCard />
-      <SkillsCard />
       <EducationCard />
+      <SkillsCard />
     </div>
   );
 }
