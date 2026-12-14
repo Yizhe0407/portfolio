@@ -5,7 +5,7 @@ import SectionContainer from "@/components/layout/SectionContainer";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 
 const description =
-  "How this site handles analytics, email, and Google API data.";
+  "How yizhe.dev and blog.yizhe.dev handle analytics, email, and Google API data.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const sections = [
   {
     title: "Analytics",
-    body: "I use a self-hosted instance of Umami to count visits. It does not use cookies and does not store your IP address, name, or email. It only records anonymous data: the pages you view, the site that linked you here, your browser, device type, operating system, and country. The data stays on my own server and is never shared or sold.",
+    body: "I use a self-hosted instance of Umami to count visits on both sites. It does not use cookies and does not store your IP address, name, or email. It only records anonymous data: the pages you view, the site that linked you here, your browser, device type, operating system, and country. The data stays on my own server and is never shared or sold.",
   },
   {
     title: "Email",
@@ -26,7 +26,7 @@ const sections = [
   },
   {
     title: "Google API",
-    body: "I use a Google API integration only for my own file storage. It can only access files it creates itself, and it never accesses any data from visitors to this site.",
+    body: "I use a Google API integration only for my own file storage. It can only access files it creates itself, and it never accesses any data from visitors to either site.",
   },
 ];
 
@@ -45,8 +45,9 @@ export default function Privacy() {
               Privacy Policy
             </h1>
             <p className="text-sm leading-7 text-zinc-500 sm:text-base">
-              This is a personal portfolio. It has no accounts, no forms, and
-              no cookies. Last updated: December 12, 2026.
+              This policy covers my portfolio (yizhe.dev) and my blog
+              (blog.yizhe.dev). Neither site has accounts, forms, or cookies.
+              Last updated: December 14, 2026.
             </p>
           </section>
         </AnimatedSection>
