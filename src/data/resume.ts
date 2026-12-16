@@ -16,8 +16,8 @@ export type ResumeSkillGroup = {
 export type ResumeExperience = {
   role: string;
   org: string;
-  // 首頁狀態列放不下全名時用的短名
-  shortOrg: string;
+  // 首頁狀態列用的英文短稱
+  status: string;
   start: string;
   end: string;
   highlights: string[];
@@ -71,7 +71,7 @@ export const resumeExperience: ResumeExperience[] = [
   {
     role: "軟體工程實習生",
     org: "新加坡商鈦坦科技 Titansoft",
-    shortOrg: "鈦坦科技 Titansoft",
+    status: "Software Engineer Intern @ Titansoft",
     start: "2026.07",
     end: "2027.06",
     highlights: [
@@ -81,7 +81,7 @@ export const resumeExperience: ResumeExperience[] = [
   {
     role: "網管小組 副組長",
     org: "國立雲林科技大學",
-    shortOrg: "雲林科技大學",
+    status: "Network Team Deputy Lead @ YunTech",
     start: "2025.08",
     end: "2026.07",
     highlights: [

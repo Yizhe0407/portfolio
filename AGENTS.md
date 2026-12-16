@@ -27,6 +27,7 @@
 - 儘量保持元件小而可重用
 
 ## UI / UX 原則
+- 介面標籤一律用英文：導覽、區塊標題、按鈕、篩選與分組名稱、狀態字、placeholder、快捷鍵提示與 aria-label
 - 設計風格簡潔、現代、專業
 - 參考 Vercel / Linear 的設計風格
 - 使用 TailwindCSS

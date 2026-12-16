@@ -18,8 +18,8 @@ const ProjectDialog = dynamic(
 const ALL = "All";
 
 const views = [
-  { id: "timeline", label: "時間軸" },
-  { id: "grid", label: "卡片" },
+  { id: "timeline", label: "Timeline" },
+  { id: "grid", label: "Grid" },
 ] as const;
 
 const sortedProjects = [...projects].sort((a, b) =>
@@ -91,7 +91,7 @@ export default function ProjectsSection() {
           ) : null}
         </div>
 
-        <div role="group" aria-label="檢視方式" className="comic flex w-fit shrink-0 overflow-hidden rounded-box">
+        <div role="group" aria-label="View" className="comic flex w-fit shrink-0 overflow-hidden rounded-box">
           {views.map(({ id, label }) => (
             <button
               key={id}

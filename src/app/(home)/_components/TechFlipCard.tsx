@@ -41,13 +41,13 @@ export default function TechFlipCard({ label, Icon, color, open, onToggle }: Tec
       type="button"
       onClick={onToggle}
       aria-expanded={open}
-      aria-label={open ? `${label}：用在 ${usedIn.map((p) => p.title).join("、")}` : `${label}，看用在哪些專案`}
+      aria-label={open ? `${label}: ${usedIn.map((p) => p.title).join(", ")}` : `${label}, show related projects`}
       style={brandColor}
       className={cn(cardClassName, "group relative cursor-pointer", open ? "bg-ink" : "comic-lift")}
     >
       {open ? (
         <span className="flex flex-col items-center gap-1.5 px-2 text-center text-white motion-safe:animate-in motion-safe:fade-in">
-          <span className="text-[11px] text-zinc-300 md:text-xs">用在 {usedIn.length} 個專案</span>
+          <span className="text-[11px] text-zinc-300 md:text-xs">Used in {usedIn.length} {usedIn.length === 1 ? "project" : "projects"}</span>
           {usedIn.slice(0, 3).map((project) => (
             <span key={project.id} className="line-clamp-1 text-[11px] leading-4 md:text-[13px] md:leading-5">
               {project.title}

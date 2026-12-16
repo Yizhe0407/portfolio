@@ -9,8 +9,8 @@ export default function NowStatus() {
         <span className="absolute inset-0 rounded-full bg-red motion-safe:animate-ping" />
         <span className="relative h-2.5 w-2.5 rounded-full bg-red" />
       </span>
-      現在：{current.shortOrg} {current.role}
-      <span className="hidden font-normal text-zinc-500 sm:inline">{current.start} 起</span>
+      Now: {current.status}
+      <span className="hidden font-normal text-zinc-500 sm:inline">since {current.start}</span>
     </p>
   );
 }

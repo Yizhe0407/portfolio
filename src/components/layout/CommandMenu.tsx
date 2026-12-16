@@ -64,20 +64,20 @@ export default function CommandMenu() {
   const items: Item[] = [
     ...sitePages.map((page) => ({
       label: page.external ? `${page.label} ↗` : page.label,
-      group: "頁面",
+      group: "Pages",
       run: page.external ? openNewTab(page.href) : go(page.href),
     })),
     ...projects.map((item) => ({
       label: item.title,
-      group: "專案",
+      group: "Projects",
       run: () => {
         handleOpenChange(false);
         project.openProject(item);
       },
     })),
     {
-      label: "複製 Email",
-      group: "動作",
+      label: "Copy email",
+      group: "Actions",
       run: () => {
         navigator.clipboard.writeText(resumeProfile.email).then(
           () => setNote("已複製 Email"),
@@ -85,7 +85,7 @@ export default function CommandMenu() {
         );
       },
     },
-    { label: "開啟 CV", group: "動作", run: openNewTab("/cv.pdf") },
+    { label: "Open CV", group: "Actions", run: openNewTab("/cv.pdf") },
   ];
 
   const q = query.trim().toLowerCase();
@@ -112,8 +112,8 @@ export default function CommandMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="快速前往"
-        title={`快速前往（${modKey}K）`}
+        aria-label="Search"
+        title={`Search (${modKey}K)`}
         className="flex h-11 w-11 items-center justify-center text-zinc-600 transition-colors hover:text-ink"
       >
         <Search size={20} strokeWidth={2.5} />
@@ -124,7 +124,7 @@ export default function CommandMenu() {
           showCloseButton={false}
           className="comic top-[20%] translate-y-0 gap-0 overflow-hidden rounded-card p-0 shadow-none sm:max-w-md"
         >
-          <DialogTitle className="sr-only">快速前往</DialogTitle>
+          <DialogTitle className="sr-only">Search</DialogTitle>
           <DialogDescription className="sr-only">
             搜尋頁面、專案或動作，用上下鍵選擇，Enter 開啟
           </DialogDescription>
@@ -133,7 +133,7 @@ export default function CommandMenu() {
             <input
               autoFocus
               role="combobox"
-              aria-label="搜尋"
+              aria-label="Search"
               aria-expanded="true"
               aria-controls={listId}
               aria-autocomplete="list"
@@ -144,13 +144,13 @@ export default function CommandMenu() {
                 setActive(0);
               }}
               onKeyDown={handleKeyDown}
-              placeholder="搜尋專案、頁面、動作…"
+              placeholder="Search projects, pages, actions…"
               className="h-13 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-zinc-500"
             />
           </div>
 
           <ScrollArea viewportClassName="max-h-80">
-            <ul id={listId} role="listbox" aria-label="結果" className="p-2">
+            <ul id={listId} role="listbox" aria-label="Results" className="p-2">
               {shown.map((item, index) => (
                 <li
                   key={`${item.group}-${item.label}`}
@@ -180,10 +180,10 @@ export default function CommandMenu() {
           >
             {note ?? (
               <>
-                <span>↑↓ 選擇</span>
-                <span>↵ 開啟</span>
-                <span>esc 關閉</span>
-                <span className="ml-auto pointer-coarse:hidden">{modKey}K 隨時叫出</span>
+                <span>↑↓ select</span>
+                <span>↵ open</span>
+                <span>esc close</span>
+                <span className="ml-auto pointer-coarse:hidden">{modKey}K anytime</span>
               </>
             )}
           </p>
