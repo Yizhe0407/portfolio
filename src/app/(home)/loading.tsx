@@ -24,7 +24,7 @@ export default function Loading() {
 
             <div className="flex flex-wrap items-center gap-3">
               {Array.from({ length: 4 }).map((_, index) => (
-                <Skeleton key={index} className="h-10 w-10 rounded-xl" />
+                <Skeleton key={index} className="h-11 w-11 rounded-box" />
               ))}
             </div>
           </section>
@@ -40,7 +40,7 @@ export default function Loading() {
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={`${row}-${index}`}
-                    className="flex min-h-[108px] flex-col items-center justify-center gap-3 rounded-[28px] border-2 border-zinc-200 bg-white p-4 md:min-h-[140px] lg:min-h-[160px]"
+                    className="flex min-h-[108px] flex-col items-center justify-center gap-3 rounded-card border-2 border-zinc-200 bg-white p-4 md:min-h-[140px] lg:min-h-[160px]"
                   >
                     <Skeleton className="h-10 w-10 rounded-2xl md:h-12 md:w-12" />
                     <Skeleton className="h-4 w-20" />

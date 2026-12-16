@@ -5,7 +5,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-comic-relief);
+  --font-sans: var(--font-open-huninn), var(--font-comic-relief), sans-serif;
+  --font-comic: var(--font-comic-relief), var(--font-open-huninn), sans-serif;
+  --color-ink: var(--ink);
+  --color-red: var(--red);
+  --radius-box: 12px;
+  --radius-card: 20px;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -32,6 +37,9 @@
 }
 
 :root {
+  /* 與 blog 共用墨色與紅色，兩站看起來是同一家 */
+  --ink: #2b2926;
+  --red: #e04a2f;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -56,11 +64,22 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    font-family: var(--font-open-huninn), var(--font-comic-relief), sans-serif;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
   }
 }
 
+/* 線稿框：墨色粗框，不加陰影；hover 時框變紅 */
+@utility comic {
+  border: 2px solid var(--ink);
+}
 
+@utility comic-lift {
+  transition: border-color 160ms ease, color 160ms ease;
+  &:hover,
+  &:focus-visible,
+  &:has(:focus-visible) {
+    border-color: var(--red);
+  }
+}

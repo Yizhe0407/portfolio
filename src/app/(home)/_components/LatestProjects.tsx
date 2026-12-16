@@ -19,8 +19,8 @@ export default function LatestProjectsSection() {
       <AnimatedSection>
       <section className="mx-auto flex max-w-xl flex-col items-center gap-3 text-center sm:gap-4">
         <div className="space-y-3">
-          <h2 className="text-2xl font-semibold text-zinc-900 sm:text-3xl">
-            Check out my latest project
+          <h2 className="font-comic text-2xl font-bold text-ink sm:text-3xl">
+            Check out my latest projects
           </h2>
           <p className="text-sm leading-6 text-zinc-500 sm:text-base">
             The two projects I&apos;ve worked on most recently.

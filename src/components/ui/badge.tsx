@@ -10,7 +10,7 @@ const badgeVariants = cva(
       variant: {
         default: "bg-white text-zinc-700",
         muted: "bg-zinc-50 text-zinc-500",
-        emerald: "border-emerald-300 bg-emerald-50 text-emerald-700",
+        accent: "border-red bg-red/8 text-ink",
       },
       size: {
         default: "px-3 py-1 text-xs",

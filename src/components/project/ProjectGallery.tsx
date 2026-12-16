@@ -11,7 +11,7 @@ import { snapTrackClassName, useSnapTrack } from "@/hooks/use-snap-track";
 import { cn } from "@/lib/utils";
 
 const arrowClassName =
-  "absolute top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 opacity-0 transition group-hover/gallery:opacity-100 hover:text-zinc-900 focus-visible:opacity-100 pointer-fine:flex";
+  "absolute top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 opacity-0 transition group-hover/gallery:opacity-100 hover:text-ink focus-visible:opacity-100 pointer-fine:flex";
 
 export default function ProjectGallery({ project }: { project: Project }) {
   const images: ProjectImage[] = project.imageSrc
@@ -41,7 +41,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
       role="region"
       aria-roledescription="carousel"
       aria-label={`${project.title} screenshots`}
-      className="group/gallery relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100"
+      className="group/gallery relative aspect-video w-full overflow-hidden rounded-card border border-zinc-200 bg-zinc-100"
     >
       <div
         ref={ref}
@@ -68,7 +68,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
         ))}
       </div>
 
-      <span className="pointer-events-none absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition group-hover/gallery:text-zinc-900">
+      <span className="pointer-events-none absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-box border border-zinc-200 bg-white text-zinc-600 transition group-hover/gallery:text-ink">
         <Expand size={15} />
       </span>
 

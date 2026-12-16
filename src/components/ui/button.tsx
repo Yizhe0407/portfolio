@@ -40,7 +40,7 @@ const buttonVariants = cva(
 
 export const outlineButtonVariants = cva(
   // after 往上下撐大點擊範圍到 44px，外觀尺寸不變
-  "relative inline-flex w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-zinc-300 font-medium text-zinc-700 transition hover:-translate-y-0.5 hover:border-zinc-400 hover:text-zinc-900 after:absolute after:inset-x-0",
+  "comic comic-lift relative inline-flex w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-box bg-white font-semibold text-ink after:absolute after:inset-x-0",
   {
     variants: {
       size: {

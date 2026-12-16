@@ -1,7 +1,6 @@
-import { Github, GraduationCap, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { Github, GraduationCap, Mail, MapPin, Phone, Sparkles, UserRound } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { socialIconButtonVariants } from "@/components/ui/SocialIconButton";
 import CopyField from "@/components/resume/CopyField";
 import {
   resumeCertifications,
@@ -9,16 +8,15 @@ import {
   resumeProfile,
   resumeSkills,
 } from "@/data/resume";
-import { socialLinks } from "@/lib/social-links";
 import { cn } from "@/lib/utils";
 
-export const cardBase = "rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5";
+export const cardBase = "comic rounded-card bg-white p-4 sm:p-5";
 
 function ProfileCard() {
   return (
     <section className={cardBase}>
-      <div className="flex items-center gap-2 text-base font-semibold text-zinc-900">
-        <MapPin size={16} className="text-zinc-700" />
+      <div className="flex items-center gap-2 text-base font-semibold text-ink">
+        <UserRound size={16} className="text-zinc-700" />
         Profile
       </div>
       <div className="mt-3 space-y-2 text-sm text-zinc-500">
@@ -43,7 +41,7 @@ function ProfileCard() {
             <Github size={16} className="text-zinc-400" />
             <a
               href={`https://github.com/${resumeProfile.handle}`}
-              className="hover:text-zinc-700"
+              className="hover:text-ink"
               target="_blank"
               rel="noreferrer"
             >
@@ -52,20 +50,6 @@ function ProfileCard() {
           </div>
         ) : null}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        {socialLinks.map(({ label, href, icon: Icon }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            target="_blank"
-            rel="noreferrer"
-            className={socialIconButtonVariants({ size: "sm" })}
-          >
-            <Icon size={16} strokeWidth={1.75} />
-          </a>
-        ))}
-      </div>
     </section>
   );
 }
@@ -73,7 +57,7 @@ function ProfileCard() {
 function SkillsCard() {
   return (
     <section className={cn(cardBase, "sm:col-span-2")}>
-      <div className="flex items-center gap-2 text-base font-semibold text-zinc-900">
+      <div className="flex items-center gap-2 text-base font-semibold text-ink">
         <Sparkles size={16} className="text-zinc-700" />
         Skills
       </div>
@@ -103,7 +87,7 @@ function SkillsCard() {
 function EducationCard() {
   return (
     <section className={cardBase}>
-      <div className="flex items-center gap-2 text-base font-semibold text-zinc-900">
+      <div className="flex items-center gap-2 text-base font-semibold text-ink">
         <GraduationCap size={16} className="text-zinc-700" />
         Education
       </div>
@@ -115,7 +99,7 @@ function EducationCard() {
                 {education.school}
               </p>
               <p className="text-xs text-zinc-500">{education.degree}</p>
-              <p className="text-xs text-zinc-400">{education.period}</p>
+              <p className="text-xs text-zinc-500">{education.period}</p>
             </div>
             {education.highlights.length > 0 ? (
               <ul className="list-disc space-y-2 pl-5 text-xs leading-6 text-zinc-500">

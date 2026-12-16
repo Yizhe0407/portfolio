@@ -1,42 +1,51 @@
-import { Fragment } from "react";
+import { ChevronDown } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import { dashedRuleStyle } from "@/components/layout/SectionDivider";
 import { contests } from "@/data/contests";
+import { cn } from "@/lib/utils";
 
-const dashRuleStyle = dashedRuleStyle("rgba(212, 212, 216, 1)", 6, 8);
+const tilts = ["-rotate-2", "rotate-[1.5deg]", "rotate-1", "-rotate-[1.5deg]"];
 
 export default function AwardsSection() {
   return (
     <section>
-      <h2 className="text-xl font-semibold text-zinc-900 sm:text-2xl">
-        Awards & Contests
-      </h2>
+      <h2 className="font-comic text-xl font-bold text-ink sm:text-2xl">Awards & Contests</h2>
 
-      <div className="mt-5 flex flex-col gap-5">
+      <div className="mt-6 grid items-start gap-5 sm:grid-cols-2">
         {contests.map((contest, index) => (
-          <Fragment key={`${contest.year}-${contest.title}`}>
-            {index > 0 ? <div className="h-px" style={dashRuleStyle} /> : null}
-            <article>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="muted">{contest.year}</Badge>
-                <Badge variant="emerald">{contest.result}</Badge>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold text-zinc-900 sm:text-base">
-                {contest.title}
-              </h3>
+          <details
+            key={`${contest.year}-${contest.title}`}
+            className={cn(
+              "comic comic-lift group rounded-card bg-white p-4 transition-transform open:rotate-0 motion-reduce:transition-none",
+              tilts[index % tilts.length]
+            )}
+          >
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+              <span className="flex flex-col gap-1">
+                <span className="font-comic text-xs font-bold text-zinc-500">{contest.year}</span>
+                <span className={cn("text-2xl font-bold", contest.place === 1 ? "text-red" : "text-ink")}>
+                  {contest.rank}
+                </span>
+                <span className="text-sm leading-6 text-zinc-700">
+                  {contest.title}
+                  {contest.award ? `・${contest.award}` : null}
+                </span>
+              </span>
               {contest.highlights?.length ? (
-                <div className="mt-3 flex flex-col gap-2.5 text-sm leading-6 text-zinc-600">
-                  {contest.highlights.map((highlight) => (
-                    <div key={highlight} className="flex gap-3">
-                      <span className="mt-2 h-[7px] w-[7px] shrink-0 rounded-[2px] border-[1.5px] border-emerald-400 bg-emerald-50" />
-                      <span>{highlight}</span>
-                    </div>
-                  ))}
-                </div>
+                <ChevronDown
+                  aria-hidden="true"
+                  size={18}
+                  className="mt-1 shrink-0 text-zinc-500 transition group-open:rotate-180"
+                />
               ) : null}
-            </article>
-          </Fragment>
+            </summary>
+            {contest.highlights?.length ? (
+              <ul className="mt-3 flex flex-col gap-2 border-t-2 border-dashed border-zinc-200 pt-3 text-sm leading-6 text-zinc-600">
+                {contest.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            ) : null}
+          </details>
         ))}
       </div>
     </section>

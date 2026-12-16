@@ -9,10 +9,10 @@ export default function ProfileHero() {
   return (
     <section className="space-y-5">
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
           {resumeProfile.name}
         </p>
-        <h1 className="text-3xl font-semibold text-zinc-900 sm:text-4xl">
+        <h1 className="font-comic text-3xl font-bold text-ink sm:text-4xl">
           About
         </h1>
         <p className="text-sm font-semibold text-zinc-700 sm:text-base">

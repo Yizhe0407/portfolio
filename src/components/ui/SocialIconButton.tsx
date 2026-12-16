@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const socialIconButtonVariants = cva(
-  "flex items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-600 transition hover:-translate-y-0.5 hover:text-zinc-900",
+  "comic comic-lift flex items-center justify-center rounded-box bg-white text-zinc-600 hover:text-ink",
   {
     variants: {
       size: {

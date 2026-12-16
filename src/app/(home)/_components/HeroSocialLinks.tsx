@@ -28,7 +28,7 @@ export default function HeroSocialLinks() {
                 <Icon size={18} strokeWidth={1.75} />
               )}
               {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 px-2 py-1 text-xs text-white">
+                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-box bg-ink px-2 py-1 text-xs text-white">
                   Copied!
                 </span>
               )}

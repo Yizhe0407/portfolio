@@ -1,7 +1,7 @@
 import { Github, Globe2, X } from "lucide-react";
-import { ScrollArea } from "radix-ui";
 
 import { Badge } from "@/components/ui/badge";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { outlineButtonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -19,7 +19,7 @@ import ProjectGallery from "@/components/project/ProjectGallery";
 import type { Project } from "@/data/projects";
 
 const closeButtonClassName =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900";
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-box text-zinc-500 transition hover:bg-zinc-100 hover:text-ink";
 
 type ProjectDialogProps = {
   project: Project | null;
@@ -27,7 +27,7 @@ type ProjectDialogProps = {
   onClose: () => void;
 };
 
-const titleClassName = "text-xl font-semibold text-zinc-900 sm:text-2xl";
+const titleClassName = "text-xl font-semibold text-ink sm:text-2xl";
 
 export default function ProjectDialog({
   project,
@@ -71,7 +71,7 @@ export default function ProjectDialog({
   const projectDetails = (
     <div className="flex flex-col gap-5">
       <div className="space-y-2">
-        <h4 className="text-sm font-semibold text-zinc-900 sm:text-base">
+        <h4 className="text-sm font-semibold text-ink sm:text-base">
           About the Project
         </h4>
         <div>
@@ -99,22 +99,18 @@ export default function ProjectDialog({
   );
 
   const projectBody = (
-    <ScrollArea.Root type="scroll" className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
-      <ScrollArea.Viewport className="min-h-0 flex-1">
-        <div className="flex flex-col gap-5 px-5 pb-6 sm:gap-6 sm:px-6">
-          <ProjectGallery key={project.id} project={project} />
-          {projectDetails}
-          {actionButtons}
-        </div>
-      </ScrollArea.Viewport>
-      {/* 底部留一個圓角的高度，捲軸才不會超出 Dialog 的圓角 */}
-      <ScrollArea.Scrollbar
-        orientation="vertical"
-        className="mr-1 mb-[var(--dialog-radius)] flex w-2.5 touch-none p-0.5 select-none data-[state=hidden]:animate-out data-[state=hidden]:fade-out-0 data-[state=visible]:animate-in data-[state=visible]:fade-in-0"
-      >
-        <ScrollArea.Thumb className="relative flex-1 rounded-full bg-zinc-300" />
-      </ScrollArea.Scrollbar>
-    </ScrollArea.Root>
+    <ScrollArea
+      className="flex min-h-0 flex-1 flex-col"
+      viewportClassName="min-h-0 flex-1"
+      // 底部留一個圓角的高度，捲軸才不會超出 Dialog 的圓角
+      scrollbarClassName="mb-[var(--dialog-radius)]"
+    >
+      <div className="flex flex-col gap-5 px-5 pb-6 sm:gap-6 sm:px-6">
+        <ProjectGallery key={project.id} project={project} />
+        {projectDetails}
+        {actionButtons}
+      </div>
+    </ScrollArea>
   );
 
   const handleOpenChange = (value: boolean) => {
@@ -125,7 +121,7 @@ export default function ProjectDialog({
     return (
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
-          className="flex max-h-[85dvh] flex-col gap-0 rounded-[var(--dialog-radius)] p-0 [--dialog-radius:1.5rem] sm:max-w-[min(48rem,100%_-_2rem)]"
+          className="comic flex max-h-[85dvh] flex-col gap-0 rounded-[var(--dialog-radius)] p-0 shadow-none [--dialog-radius:var(--radius-card)] sm:max-w-[min(48rem,100%_-_2rem)]"
           showCloseButton={false}
         >
           <div className="flex shrink-0 items-center justify-between gap-4 px-5 pb-4 pt-5 sm:px-6">
@@ -143,7 +139,7 @@ export default function ProjectDialog({
 
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
-      <DrawerContent className="p-0">
+      <DrawerContent className="border-ink p-0 data-[vaul-drawer-direction=bottom]:border-t-2">
         <div className="shrink-0 px-5 pb-4 pt-3">
           <DrawerTitle className={titleClassName}>{project.title}</DrawerTitle>
         </div>

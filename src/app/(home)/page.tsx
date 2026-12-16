@@ -6,8 +6,8 @@ import HeroCarousel from "./_components/HeroCarousel";
 import LatestProjects from "./_components/LatestProjects";
 import HeroSocialLinks from "./_components/HeroSocialLinks";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import NowStatus from "./_components/NowStatus";
 import { socialLinks } from "@/lib/social-links";
-import { pacifico } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site";
 import { resumeProfile } from "@/data/resume";
 
@@ -38,7 +38,7 @@ export default function Home() {
         <SectionContainer className="flex flex-col">
           <AnimatedSection>
             <section className="relative z-10 flex flex-col items-start gap-7">
-              <div className="relative h-33 w-33 overflow-hidden rounded-full border border-zinc-200 bg-white">
+              <div className="comic relative h-33 w-33 select-none overflow-hidden rounded-full bg-white">
                 <Image
                   src="https://portfolio-img.yizhe.dev/avatar.png"
                   alt="Liao Yizhe avatar"
@@ -48,10 +48,11 @@ export default function Home() {
                   className="object-cover"
                 />
               </div>
+              <NowStatus />
 
               <div className="space-y-3">
                 <h1
-                  className={`text-[34px] font-semibold tracking-tight text-zinc-900 sm:text-[40px] ${pacifico.className}`}
+                  className="font-comic text-[34px] font-bold tracking-tight text-ink sm:text-[42px]"
                 >
                   Hey, I&apos;m Liao Yizhe
                   <br />

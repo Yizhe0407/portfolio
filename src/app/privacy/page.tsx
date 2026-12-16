@@ -31,7 +31,7 @@ const sections = [
 ];
 
 const linkClassName =
-  "text-zinc-900 underline underline-offset-4 transition hover:opacity-70";
+  "text-ink underline underline-offset-4 transition-colors hover:text-red";
 
 export default function Privacy() {
   return (
@@ -41,7 +41,7 @@ export default function Privacy() {
       <SectionContainer className="flex flex-col gap-10 sm:gap-12">
         <AnimatedSection>
           <section className="space-y-4 sm:space-y-5">
-            <h1 className="text-3xl font-semibold text-zinc-900 sm:text-4xl">
+            <h1 className="font-comic text-3xl font-bold text-ink sm:text-4xl">
               Privacy Policy
             </h1>
             <p className="text-sm leading-7 text-zinc-500 sm:text-base">
@@ -55,7 +55,7 @@ export default function Privacy() {
         <AnimatedSection className="flex flex-col gap-8 motion-safe:delay-60">
           {sections.map(({ title, body }) => (
             <section key={title} className="space-y-2">
-              <h2 className="text-xl font-semibold text-zinc-900 sm:text-2xl">
+              <h2 className="font-comic text-xl font-bold text-ink sm:text-2xl">
                 {title}
               </h2>
               <p className="text-sm leading-7 text-zinc-600 sm:text-base">

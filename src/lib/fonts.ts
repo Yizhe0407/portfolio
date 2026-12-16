@@ -1,4 +1,3 @@
-import { Pacifico, Sora } from "next/font/google";
 import localFont from "next/font/local";
 
 // Comic Relief 不在 next/font/google 的字型度量表，用 Google 版會缺少 fallback 尺寸校正，所以自架
@@ -16,16 +15,4 @@ export const openHuninn = localFont({
   src: "../assets/fonts/jf-openhuninn-2.1.subset.woff2",
   display: "swap",
   variable: "--font-open-huninn",
-});
-
-export const pacifico = Pacifico({
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-export const sora = Sora({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["700"],
 });

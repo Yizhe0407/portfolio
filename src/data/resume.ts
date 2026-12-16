@@ -16,7 +16,10 @@ export type ResumeSkillGroup = {
 export type ResumeExperience = {
   role: string;
   org: string;
-  period: string;
+  // 首頁狀態列放不下全名時用的短名
+  shortOrg: string;
+  start: string;
+  end: string;
   highlights: string[];
 };
 
@@ -68,7 +71,9 @@ export const resumeExperience: ResumeExperience[] = [
   {
     role: "軟體工程實習生",
     org: "新加坡商鈦坦科技 Titansoft",
-    period: "2026.07 - 2027.06",
+    shortOrg: "鈦坦科技 Titansoft",
+    start: "2026.07",
+    end: "2027.06",
     highlights: [
       "以 Scrum 與團隊協作開發公司內部系統（ASP.NET、Vue），並負責 Issue 排解與日常維運。",
     ],
@@ -76,7 +81,9 @@ export const resumeExperience: ResumeExperience[] = [
   {
     role: "網管小組 副組長",
     org: "國立雲林科技大學",
-    period: "2025.08 - 2026.07",
+    shortOrg: "雲林科技大學",
+    start: "2025.08",
+    end: "2026.07",
     highlights: [
       "帶領團隊維護 2000 多名住宿生的宿舍網路，負責斷線排查與設備維護，並主導全宿舍設備汰換。",
       "負責團隊的技術培訓與社課。",

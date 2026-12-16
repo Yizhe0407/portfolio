@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Marquee from "react-fast-marquee";
+import TechFlipCard from "./TechFlipCard";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { sora } from "@/lib/fonts";
 import { IconType } from "react-icons";
 import {
   SiDocker,
@@ -38,7 +39,7 @@ const topRow: TechItem[] = [
   { label: "React", Icon: SiReact, color: "#61DAFB" },
   { label: "Next.js", Icon: SiNextdotjs, color: "#000000" },
   { label: "Vue", Icon: SiVuedotjs, color: "#4FC08D" },
-  { label: "Tailwind", Icon: SiTailwindcss, color: "#06B6D4" },
+  { label: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
   { label: "Node.js", Icon: SiNodedotjs, color: "#339933" },
   { label: "Fastify", Icon: SiFastify, color: "#000000" },
   { label: "ASP.NET", Icon: SiDotnet, color: "#512BD4" },
@@ -56,7 +57,6 @@ const bottomRow: TechItem[] = [
   { label: "Grafana", Icon: SiGrafana, color: "#F46800" },
 ];
 
-
 function MarqueeRow({
   items,
   direction,
@@ -67,6 +67,7 @@ function MarqueeRow({
   speed: number;
 }) {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
     <Marquee
@@ -74,24 +75,16 @@ function MarqueeRow({
       speed={speed}
       gradient={false}
       autoFill
-      play={!reduceMotion}
+      play={!reduceMotion && open === null}
     >
       <div className="flex gap-8 pr-8">
-        {items.map(({ label, Icon, color }) => (
-          <div
-            key={label}
-            style={{ "--brand-color": color } as React.CSSProperties}
-            className="group flex h-[108px] w-[108px] flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-zinc-900 bg-white md:h-[140px] md:w-[140px] md:gap-4 lg:h-[160px] lg:w-[160px]"
-          >
-            <Icon
-              className="text-[32px] text-zinc-900 transition-colors duration-1000 delay-700 group-hover:duration-300 group-hover:delay-0 group-hover:text-[var(--brand-color)] md:text-[44px] lg:text-[56px]"
-            />
-            <span
-              className={`text-[13px] font-bold text-zinc-900 md:text-[16px] lg:text-[18px] ${sora.className}`}
-            >
-              {label}
-            </span>
-          </div>
+        {items.map((item) => (
+          <TechFlipCard
+            key={item.label}
+            {...item}
+            open={open === item.label}
+            onToggle={() => setOpen((value) => (value === item.label ? null : item.label))}
+          />
         ))}
       </div>
     </Marquee>

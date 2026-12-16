@@ -2,7 +2,7 @@ import PageDivider from "@/components/layout/PageDivider";
 import SectionContainer from "@/components/layout/SectionContainer";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const cardBase = "rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5";
+const cardBase = "rounded-card border-2 border-zinc-200 bg-white p-4 sm:p-5";
 
 function InfoCardSkeleton() {
   return (
@@ -25,12 +25,6 @@ function InfoCardSkeleton() {
           <Skeleton className="h-4 w-4 rounded-sm" />
           <Skeleton className="h-4 w-32" />
         </div>
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-3">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-9 w-9 rounded-xl" />
-        ))}
       </div>
     </section>
   );
@@ -91,36 +85,23 @@ function EducationCardSkeleton() {
 
 function ExperienceItemSkeleton() {
   return (
-    <article className="rounded-2xl border border-zinc-200 bg-white p-3 sm:p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="space-y-2">
-          <Skeleton className="h-5 w-40" />
-          <Skeleton className="h-4 w-28" />
-        </div>
-        <Skeleton className="h-7 w-24 rounded-full" />
-      </div>
-      <div className="mt-3 space-y-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-[92%]" />
-        <Skeleton className="h-4 w-[80%]" />
-      </div>
-    </article>
+    <div className="relative space-y-2">
+      <Skeleton className="absolute top-1 -left-9 h-4 w-4 rounded-[3px]" />
+      <Skeleton className="h-4 w-32" />
+      <Skeleton className="h-5 w-40" />
+      <Skeleton className="h-4 w-48" />
+      <Skeleton className="h-4 w-full" />
+    </div>
   );
 }
 
 function ContestItemSkeleton() {
   return (
-    <article className="rounded-2xl border border-zinc-200 bg-zinc-50/60 p-3 sm:p-4">
-      <div className="flex items-center gap-2">
-        <Skeleton className="h-7 w-16 rounded-full" />
-        <Skeleton className="h-7 w-28 rounded-full" />
-      </div>
-      <Skeleton className="mt-2 h-5 w-56" />
-      <div className="mt-3 space-y-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-[86%]" />
-      </div>
-    </article>
+    <div className="space-y-2 rounded-card border-2 border-zinc-200 bg-white p-4">
+      <Skeleton className="h-3 w-10" />
+      <Skeleton className="h-7 w-20" />
+      <Skeleton className="h-4 w-full" />
+    </div>
   );
 }
 
@@ -146,9 +127,9 @@ export default function Loading() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Skeleton className="h-10 w-40 rounded-lg" />
-              <Skeleton className="h-10 w-28 rounded-lg" />
-              <Skeleton className="h-10 w-36 rounded-lg" />
+              <Skeleton className="h-10 w-40 rounded-box" />
+              <Skeleton className="h-10 w-28 rounded-box" />
+              <Skeleton className="h-10 w-36 rounded-box" />
             </div>
           </section>
 
@@ -158,31 +139,20 @@ export default function Loading() {
             <SkillCardSkeleton />
           </div>
 
-          <section className={cardBase}>
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-9 w-9 rounded-2xl" />
-              <Skeleton className="h-7 w-36" />
-            </div>
-
-            <div className="mt-3 space-y-3">
+          <section>
+            <Skeleton className="h-7 w-36" />
+            <div className="mt-6 flex flex-col gap-8 pl-9">
               <ExperienceItemSkeleton />
               <ExperienceItemSkeleton />
             </div>
           </section>
 
-          <section className={cardBase}>
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-9 w-9 rounded-2xl" />
-              <div className="space-y-2">
-                <Skeleton className="h-7 w-44" />
-                <Skeleton className="h-4 w-full max-w-xl" />
-                <Skeleton className="h-4 w-[78%] max-w-lg" />
-              </div>
-            </div>
-
-            <div className="mt-3 grid gap-3">
-              <ContestItemSkeleton />
-              <ContestItemSkeleton />
+          <section>
+            <Skeleton className="h-7 w-52" />
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <ContestItemSkeleton key={index} />
+              ))}
             </div>
           </section>
         </SectionContainer>

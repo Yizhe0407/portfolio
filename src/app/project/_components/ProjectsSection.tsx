@@ -3,6 +3,8 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import ProjectCard from "@/components/project/ProjectCard";
+import NewStamp from "./NewStamp";
+import ProjectTimeline from "./ProjectTimeline";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import { useProjectDialog } from "@/hooks/use-project-dialog";
 import { cn } from "@/lib/utils";
@@ -14,6 +16,11 @@ const ProjectDialog = dynamic(
 );
 
 const ALL = "All";
+
+const views = [
+  { id: "timeline", label: "時間軸" },
+  { id: "grid", label: "卡片" },
+] as const;
 
 const sortedProjects = [...projects].sort((a, b) =>
   b.yearMonth.localeCompare(a.yearMonth)
@@ -29,14 +36,16 @@ const sharedTags = tagsByCount.filter(([, count]) => count > 1).map(([tag]) => t
 const otherTags = tagsByCount.filter(([, count]) => count === 1).map(([tag]) => tag);
 
 const chipClassName =
-  "rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors";
+  "select-none rounded-full border-2 px-4 py-1.5 text-xs font-semibold transition-colors";
 const idleChipClassName =
-  "border-zinc-200 bg-white text-zinc-500 hover:border-zinc-400 hover:text-zinc-700";
+  "border-zinc-300 bg-white text-zinc-600 hover:border-ink hover:text-ink";
 
 export default function ProjectsSection() {
   const { activeProject, open, openProject, closeProject } = useProjectDialog();
   const [activeTag, setActiveTag] = useState(ALL);
   const [showAllTags, setShowAllTags] = useState(false);
+  const [view, setView] = useState<(typeof views)[number]["id"]>("timeline");
+  const newestId = sortedProjects[0]?.id;
 
   const visibleTags = showAllTags
     ? [ALL, ...sharedTags, ...otherTags]
@@ -50,7 +59,8 @@ export default function ProjectsSection() {
   return (
     <>
       <AnimatedSection className="flex flex-col gap-10 motion-safe:delay-60 sm:gap-12">
-        <div className="flex flex-wrap gap-2 pb-2">
+        <div className="flex flex-col-reverse gap-4 pb-2 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-wrap gap-2">
           {visibleTags.map((tag) => (
             <button
               key={tag}
@@ -59,11 +69,14 @@ export default function ProjectsSection() {
               className={cn(
                 chipClassName,
                 activeTag === tag
-                  ? "border-zinc-400 bg-zinc-200 text-zinc-900 font-bold"
+                  ? "border-ink bg-ink text-white"
                   : idleChipClassName
               )}
             >
               {tag}
+              {tag !== ALL ? (
+                <span className="ml-1.5 opacity-60">{tagCounts.get(tag)}</span>
+              ) : null}
             </button>
           ))}
           {otherTags.length > 0 ? (
@@ -78,24 +91,42 @@ export default function ProjectsSection() {
           ) : null}
         </div>
 
+        <div role="group" aria-label="檢視方式" className="comic flex w-fit shrink-0 overflow-hidden rounded-box">
+          {views.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={view === id}
+              onClick={() => setView(id)}
+              className={cn(
+                "h-9 select-none px-4 text-xs font-bold transition-colors not-first:border-l-2 not-first:border-ink",
+                view === id ? "bg-ink text-white" : "bg-white text-ink hover:bg-zinc-100"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        </div>
+
         {/* 換標籤時用 key 重新掛載來淡入，不做位移動畫，卡片才不會互相飛越 */}
         <div
-          key={activeTag}
+          key={`${activeTag}-${view}`}
           className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
         >
           {filtered.length === 0 ? (
-            <p className="py-16 text-center text-sm text-zinc-400">
+            <p className="py-16 text-center text-sm text-zinc-500">
               No projects found for &ldquo;{activeTag}&rdquo;
             </p>
+          ) : view === "timeline" ? (
+            <ProjectTimeline projects={filtered} newestId={newestId} onOpen={openProject} />
           ) : (
             <div className="grid gap-5 lg:grid-cols-2">
               {filtered.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  onOpen={openProject}
-                  titleAs="h2"
-                />
+                <div key={project.id} className="relative">
+                  <ProjectCard project={project} onOpen={openProject} titleAs="h2" />
+                  {project.id === newestId ? <NewStamp /> : null}
+                </div>
               ))}
             </div>
           )}

@@ -13,15 +13,15 @@ export default function Footer() {
               aria-label={label}
               target="_blank"
               rel="noreferrer"
-              className="flex h-11 w-11 items-center justify-center transition hover:opacity-70"
+              className="flex h-11 w-11 items-center justify-center text-ink transition-colors hover:text-red"
             >
               <Icon size={24} strokeWidth={2.25} />
             </a>
           ))}
         </nav>
-        <p className="p-3 text-base text-zinc-400">
+        <p className="p-3 text-base text-zinc-500">
           © {new Date().getFullYear()} Liao Yizhe ·{" "}
-          <Link href="/privacy" className="transition hover:text-zinc-600">
+          <Link href="/privacy" className="transition-colors hover:text-ink">
             Privacy
           </Link>
         </p>

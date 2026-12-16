@@ -86,7 +86,7 @@ export default function RootLayout({
         strategy="afterInteractive"
       />
       <body
-        className={`${comicRelief.className} ${comicRelief.variable} ${openHuninn.variable} antialiased`}
+        className={`${comicRelief.variable} ${openHuninn.variable} antialiased`}
       >
         <div className="relative min-h-screen">
           <DashedFrame />

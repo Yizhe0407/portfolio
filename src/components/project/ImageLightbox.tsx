@@ -80,7 +80,7 @@ function LightboxContent({
         </DialogClose>
       </div>
 
-      <div className="aspect-video w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white">
+      <div className="aspect-video w-full overflow-hidden rounded-card border border-zinc-200 bg-white">
         <div
           ref={ref}
           onScroll={onScroll}

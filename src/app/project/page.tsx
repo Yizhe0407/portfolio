@@ -11,18 +11,18 @@ const description =
   "Browse selected projects by Liao Yizhe, featuring full-stack builds, UI experiments, and end-to-end product work.";
 
 export const metadata: Metadata = {
-  title: "Project",
+  title: "Projects",
   description,
   alternates: {
     canonical: "/project",
   },
   openGraph: {
-    title: `Project | ${siteConfig.name}`,
+    title: `Projects | ${siteConfig.name}`,
     description,
     url: "/project",
   },
   twitter: {
-    title: `Project | ${siteConfig.name}`,
+    title: `Projects | ${siteConfig.name}`,
     description,
   },
 };
@@ -42,8 +42,8 @@ export default function Project() {
         <SectionContainer className="flex flex-col gap-10 sm:gap-12">
           <AnimatedSection>
             <section className="space-y-4 sm:space-y-5">
-              <h1 className="text-3xl font-semibold text-zinc-900 sm:text-4xl">
-                Project
+              <h1 className="font-comic text-3xl font-bold text-ink sm:text-4xl">
+                Projects
               </h1>
               <p className="text-sm leading-7 text-zinc-500 sm:text-base">
                 Industry-academia collaborations, a graduation project, and side
