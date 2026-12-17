@@ -7,7 +7,7 @@ export default function PageDivider() {
   return (
     <div className="relative pt-4 sm:pt-6 lg:pt-12">
       <Container className="relative h-4">
-        {/* 手機上線比內容每邊寬 10px，呼應桌面版外框比內容寬；方塊收在線內，避免水平捲動 */}
+        {/* On mobile the line is 10px wider than the content per side, like the desktop frame; squares stay inside it to avoid horizontal scroll */}
         <div className="relative h-4 -mx-[2.125rem] sm:-mx-10">
           <div
             className="absolute left-0 right-0 top-1/2 h-0.5 -translate-y-1/2"

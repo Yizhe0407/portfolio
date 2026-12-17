@@ -5,6 +5,9 @@ import { cn } from "@/lib/utils";
 
 const tilts = ["-rotate-2", "rotate-[1.5deg]", "rotate-1", "-rotate-[1.5deg]"];
 
+const expandClassName =
+  "[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-y-clip details-content:transition-[height,content-visibility] details-content:transition-discrete details-content:duration-250 open:details-content:h-auto motion-reduce:details-content:transition-none";
+
 export default function AwardsSection() {
   return (
     <section>
@@ -16,10 +19,11 @@ export default function AwardsSection() {
             key={`${contest.year}-${contest.title}`}
             className={cn(
               "comic comic-lift group rounded-card bg-white p-4 transition-transform open:rotate-0 motion-reduce:transition-none",
+              expandClassName,
               tilts[index % tilts.length]
             )}
           >
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+            <summary className="flex list-none items-start justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
               <span className="flex flex-col gap-1">
                 <span className="font-comic text-xs font-bold text-zinc-500">{contest.year}</span>
                 <span className={cn("text-2xl font-bold", contest.place === 1 ? "text-red" : "text-ink")}>

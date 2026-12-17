@@ -1,4 +1,5 @@
 import { Github, GraduationCap, Mail, MapPin, Phone, Sparkles, UserRound } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import CopyField from "@/components/resume/CopyField";
@@ -12,13 +13,19 @@ import { cn } from "@/lib/utils";
 
 export const cardBase = "comic rounded-card bg-white p-4 sm:p-5";
 
+function CardTitle({ icon: Icon, children }: { icon: LucideIcon; children: string }) {
+  return (
+    <h2 className="flex items-center gap-2 font-comic text-base font-bold text-ink">
+      <Icon size={16} className="text-zinc-700" />
+      {children}
+    </h2>
+  );
+}
+
 function ProfileCard() {
   return (
     <section className={cardBase}>
-      <div className="flex items-center gap-2 text-base font-semibold text-ink">
-        <UserRound size={16} className="text-zinc-700" />
-        Profile
-      </div>
+      <CardTitle icon={UserRound}>Profile</CardTitle>
       <div className="mt-3 space-y-2 text-sm text-zinc-500">
         {resumeProfile.location ? (
           <div className="flex items-center gap-2">
@@ -57,10 +64,7 @@ function ProfileCard() {
 function SkillsCard() {
   return (
     <section className={cn(cardBase, "sm:col-span-2")}>
-      <div className="flex items-center gap-2 text-base font-semibold text-ink">
-        <Sparkles size={16} className="text-zinc-700" />
-        Skills
-      </div>
+      <CardTitle icon={Sparkles}>Skills</CardTitle>
       <div className="mt-3 space-y-3">
         {resumeSkills.map((group) => (
           <div
@@ -87,10 +91,7 @@ function SkillsCard() {
 function EducationCard() {
   return (
     <section className={cardBase}>
-      <div className="flex items-center gap-2 text-base font-semibold text-ink">
-        <GraduationCap size={16} className="text-zinc-700" />
-        Education
-      </div>
+      <CardTitle icon={GraduationCap}>Education</CardTitle>
       <div className="mt-3 space-y-3">
         {resumeEducation.map((education) => (
           <div key={education.school} className="space-y-2">

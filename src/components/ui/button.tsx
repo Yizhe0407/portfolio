@@ -39,7 +39,7 @@ const buttonVariants = cva(
 )
 
 export const outlineButtonVariants = cva(
-  // after 往上下撐大點擊範圍到 44px，外觀尺寸不變
+  // after extends the hit area to 44px tall without changing the visible size
   "comic comic-lift relative inline-flex w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-box bg-white font-semibold text-ink after:absolute after:inset-x-0",
   {
     variants: {

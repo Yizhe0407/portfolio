@@ -11,7 +11,6 @@ type ScrollAreaProps = {
   viewportRef?: Ref<HTMLDivElement>;
 };
 
-// 捲軸疊在內容上，只在捲動時出現，不佔版面寬度
 export function ScrollArea({
   children,
   className,

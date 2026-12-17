@@ -16,7 +16,7 @@ export type ResumeSkillGroup = {
 export type ResumeExperience = {
   role: string;
   org: string;
-  // 首頁狀態列用的英文短稱
+  // Short English label for the home page status pill
   status: string;
   start: string;
   end: string;
@@ -93,7 +93,7 @@ export const resumeExperience: ResumeExperience[] = [
 
 export const resumeEducation: ResumeEducation[] = [
   {
-    school: "National Yunlin University",
+    school: "National Yunlin University of Science and Technology",
     degree: "Computer Science and Information Engineering",
     period: "2023 - 2027",
     highlights: [],

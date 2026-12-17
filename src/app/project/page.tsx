@@ -4,7 +4,8 @@ import SectionDivider from "@/components/layout/SectionDivider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import ProjectsSection from "./_components/ProjectsSection";
 import type { Metadata } from "next";
-import { buildBreadcrumbJsonLd } from "@/lib/metadata";
+import { connection } from "next/server";
+import { buildBreadcrumbJsonLd, buildShareMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 const description =
@@ -12,24 +13,15 @@ const description =
 
 export const metadata: Metadata = {
   title: "Projects",
-  description,
-  alternates: {
-    canonical: "/project",
-  },
-  openGraph: {
-    title: `Projects | ${siteConfig.name}`,
-    description,
-    url: "/project",
-  },
-  twitter: {
-    title: `Projects | ${siteConfig.name}`,
-    description,
-  },
+  ...buildShareMetadata(`Projects | ${siteConfig.name}`, description, "/project", "/project/opengraph-image"),
 };
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd("Projects", "/project");
 
-export default function Project() {
+export default async function Project() {
+  // Render per request so the first HTML already matches the ?tech= filter
+  await connection();
+
   return (
     <div className="min-h-screen">
       <script

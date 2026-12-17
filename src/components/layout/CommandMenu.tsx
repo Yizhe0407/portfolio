@@ -80,8 +80,8 @@ export default function CommandMenu() {
       group: "Actions",
       run: () => {
         navigator.clipboard.writeText(resumeProfile.email).then(
-          () => setNote("已複製 Email"),
-          () => setNote("無法複製，請手動複製")
+          () => setNote("Email copied"),
+          () => setNote("Couldn't copy, please copy it manually")
         );
       },
     },
@@ -126,7 +126,7 @@ export default function CommandMenu() {
         >
           <DialogTitle className="sr-only">Search</DialogTitle>
           <DialogDescription className="sr-only">
-            搜尋頁面、專案或動作，用上下鍵選擇，Enter 開啟
+            Search pages, projects or actions. Use the arrow keys to select and Enter to open.
           </DialogDescription>
           <div className="flex items-center gap-2.5 border-b-2 border-ink px-4">
             <Search size={18} aria-hidden="true" className="text-zinc-500" />
@@ -171,7 +171,7 @@ export default function CommandMenu() {
             </ul>
           </ScrollArea>
           {shown.length === 0 ? (
-            <p className="px-3 pb-8 pt-6 text-center text-sm text-zinc-500">找不到「{query}」</p>
+            <p className="px-3 pb-8 pt-6 text-center text-sm text-zinc-500">No results for &ldquo;{query}&rdquo;</p>
           ) : null}
 
           <p

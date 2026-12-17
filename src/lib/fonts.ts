@@ -1,6 +1,6 @@
 import localFont from "next/font/local";
 
-// Comic Relief 不在 next/font/google 的字型度量表，用 Google 版會缺少 fallback 尺寸校正，所以自架
+// Self-hosted because next/font/google has no metrics for Comic Relief, so its fallback would not be size-adjusted
 export const comicRelief = localFont({
   src: [
     { path: "../assets/fonts/comic-relief-400.woff2", weight: "400" },
@@ -10,7 +10,7 @@ export const comicRelief = localFont({
   variable: "--font-comic-relief",
 });
 
-// 只含網站用到的中文字，新增中文內容後要執行 pnpm subset-font，否則新字會缺字
+// Contains only the Chinese glyphs used on the site; run pnpm subset-font after adding Chinese content or new glyphs will be missing
 export const openHuninn = localFont({
   src: "../assets/fonts/jf-openhuninn-2.1.subset.woff2",
   display: "swap",

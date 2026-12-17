@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Github, Globe2, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -27,7 +28,7 @@ type ProjectDialogProps = {
   onClose: () => void;
 };
 
-const titleClassName = "text-xl font-semibold text-ink sm:text-2xl";
+const titleClassName = "font-comic text-xl font-bold text-ink sm:text-2xl";
 
 export default function ProjectDialog({
   project,
@@ -35,6 +36,7 @@ export default function ProjectDialog({
   onClose,
 }: ProjectDialogProps) {
   const isDesktop = useMediaQuery("(min-width: 640px)");
+  const openerRef = useRef<Element | null>(null);
 
   if (!project) return null;
 
@@ -71,9 +73,9 @@ export default function ProjectDialog({
   const projectDetails = (
     <div className="flex flex-col gap-5">
       <div className="space-y-2">
-        <h4 className="text-sm font-semibold text-ink sm:text-base">
+        <h3 className="font-comic text-base font-bold text-ink">
           About the Project
-        </h4>
+        </h3>
         <div>
           <p className="text-sm leading-7 text-zinc-500 sm:text-base">
             {project.about}
@@ -102,7 +104,7 @@ export default function ProjectDialog({
     <ScrollArea
       className="flex min-h-0 flex-1 flex-col"
       viewportClassName="min-h-0 flex-1"
-      // 底部留一個圓角的高度，捲軸才不會超出 Dialog 的圓角
+      // Leave one corner radius at the bottom so the scrollbar stays inside the rounded corner
       scrollbarClassName="mb-[var(--dialog-radius)]"
     >
       <div className="flex flex-col gap-5 px-5 pb-6 sm:gap-6 sm:px-6">
@@ -117,10 +119,21 @@ export default function ProjectDialog({
     if (!value) onClose();
   };
 
+  // Radix only returns focus to a DialogTrigger, and this dialog is opened from code
+  const returnFocus = {
+    onOpenAutoFocus: () => {
+      openerRef.current = document.activeElement;
+    },
+    onCloseAutoFocus: () => {
+      if (openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
+    },
+  };
+
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
+          {...returnFocus}
           className="comic flex max-h-[85dvh] flex-col gap-0 rounded-[var(--dialog-radius)] p-0 shadow-none [--dialog-radius:var(--radius-card)] sm:max-w-[min(48rem,100%_-_2rem)]"
           showCloseButton={false}
         >
@@ -139,7 +152,7 @@ export default function ProjectDialog({
 
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
-      <DrawerContent className="border-ink p-0 data-[vaul-drawer-direction=bottom]:border-t-2">
+      <DrawerContent {...returnFocus} className="border-ink p-0 data-[vaul-drawer-direction=bottom]:border-t-2">
         <div className="shrink-0 px-5 pb-4 pt-3">
           <DrawerTitle className={titleClassName}>{project.title}</DrawerTitle>
         </div>

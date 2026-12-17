@@ -11,3 +11,7 @@ export const sitePages: SitePage[] = [
   { slug: "project", href: "/project", label: "Projects" },
   { slug: "blog", href: "https://blog.yizhe.dev/", label: "Blog", external: true },
 ];
+
+export function projectsHref(tech: string) {
+  return `/project?tech=${encodeURIComponent(tech)}`;
+}

@@ -8,7 +8,7 @@ import ProfileHero from "./_components/ProfileHero";
 import InfoCards from "./_components/InfoCards";
 import ExperienceSection from "./_components/ExperienceSection";
 import AwardsSection from "./_components/AwardsSection";
-import { buildBreadcrumbJsonLd } from "@/lib/metadata";
+import { buildBreadcrumbJsonLd, buildShareMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 const description =
@@ -16,19 +16,7 @@ const description =
 
 export const metadata: Metadata = {
   title: "About",
-  description,
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: `About | ${siteConfig.name}`,
-    description,
-    url: "/about",
-  },
-  twitter: {
-    title: `About | ${siteConfig.name}`,
-    description,
-  },
+  ...buildShareMetadata(`About | ${siteConfig.name}`, description, "/about", "/about/opengraph-image"),
 };
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd("About", "/about");

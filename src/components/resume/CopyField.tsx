@@ -1,7 +1,8 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 
+import CopyIcon from "@/components/ui/CopyIcon";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 interface CopyFieldProps {
@@ -20,7 +21,9 @@ export default function CopyField({ value }: CopyFieldProps) {
         title={copied ? "Copied!" : "Copy"}
         className="-m-2 p-2 text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
       >
-        {copied ? <Check size={12} /> : <Copy size={12} />}
+        <CopyIcon copied={copied} size={12}>
+          <Copy size={12} />
+        </CopyIcon>
       </button>
     </span>
   );

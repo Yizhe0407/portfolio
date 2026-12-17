@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: "security",
   },
   images: {
-    // AVIF 在 1 顆 CPU 的容器上即時壓一張要 1～2 秒，WebP 只要約 0.4 秒
+    // Encoding one AVIF takes 1-2s on the 1-CPU container, WebP only about 0.4s
     formats: ["image/webp"],
     remotePatterns: [
       {

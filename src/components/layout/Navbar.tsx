@@ -25,7 +25,7 @@ export default function Navbar() {
       <motion.nav
         aria-label="Main navigation"
         style={{ y: yVal, opacity: opacityVal }}
-        className="flex w-[min(23.125rem,100%_-_1.25rem)] sm:w-[26rem] mx-auto items-center h-18 comic rounded-card px-4 sm:px-5 py-4 bg-white/95"
+        className="flex w-[min(23.125rem,100%_-_1.25rem)] sm:w-[26rem] mx-auto items-center h-18 comic rounded-card px-4 sm:px-5 py-4 bg-white"
       >
         <div className="flex w-full items-center">
           <div className="flex items-center gap-2 sm:gap-3">
