@@ -84,6 +84,32 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "howbeam",
+    title: "Howbeam",
+    shortTitle: "Howbeam",
+    yearMonth: "2026-11",
+    summary: "把網頁操作錄成圖文教學的瀏覽器擴充功能，點一下就多一個步驟。",
+    about:
+      "寫操作教學時，截圖、畫紅框、貼進文件往往比操作本身更花時間。Howbeam 在使用者照常點擊網頁時自動完成這些工作，錄完只要補上說明，就能匯出成文件。",
+    highlights: [
+      "每次點擊自動截圖、框出點到的元素，並產生步驟標題",
+      "標註模式可在同一張畫面標出多個重點，適合介紹介面",
+      "內建圖片編輯器，可加文字與箭頭、裁切，或用馬賽克遮住個資",
+      "可匯出 PDF、HTML、Markdown 與圖片",
+      "所有資料只存在自己的瀏覽器，不需帳號，也不會上傳",
+    ],
+    tech: ["TypeScript", "React", "WXT", "Chrome Extension", "IndexedDB", "PDFKit", "Tailwind CSS", "Vitest", "Playwright"],
+    githubUrl: "https://github.com/Yizhe0407/Howbeam",
+    imageSrc: "/projects/howbeam-editor-16x9.webp",
+    imageAlt: "編輯器：左側是步驟與章節，中間是自動框出按鈕的截圖",
+    gallery: [
+      { src: "/projects/howbeam-recording-16x9.webp", alt: "錄製中：滑鼠所在的按鈕有紅框，右下角是錄製控制列" },
+      { src: "/projects/howbeam-mark-16x9.webp", alt: "標註模式：在同一張畫面標出三個重點" },
+      { src: "/projects/howbeam-image-editor-16x9.webp", alt: "圖片編輯器：用馬賽克遮住電話，加上文字與箭頭" },
+      { src: "/projects/howbeam-pdf-export-16x9.webp", alt: "匯出的 PDF 教學文件" },
+    ],
+  },
+  {
     id: "e-portfolios-in-health-profession-education",
     title: "健康照護整合學習歷程平台",
     shortTitle: "學習歷程平台",
