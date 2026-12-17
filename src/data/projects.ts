@@ -140,6 +140,27 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: "foodtinder",
+    title: "FoodTinder",
+    shortTitle: "FoodTinder",
+    yearMonth: "2025-12",
+    summary: "用左右滑動決定要吃什麼的 iOS App，右滑收藏附近餐廳，左滑跳過。",
+    about:
+      "iOS 課程的期末專題，想解決「等下吃什麼」的選擇困難。App 一次只顯示一家附近餐廳，使用者看照片、類別與距離，左右滑動就能決定，不必在長長的清單裡比較。",
+    highlights: [
+      "以 SwiftUI 原生手勢實作滑動卡片，卡片隨手指傾斜，滑動距離不足時彈回原位",
+      "依目前位置向 Yelp 查詢餐廳，可篩選類別、搜尋半徑、最低評分與是否營業中",
+      "綜合排序同時考量評分、距離與有無照片",
+      "收藏清單保存在手機上，可直接撥打電話或開啟 Apple Maps 導航",
+    ],
+    tech: ["Swift", "SwiftUI", "MapKit", "Core Location", "Yelp API"],
+    imageSrc: "/projects/foodtinder-swipe-16x9.webp",
+    imageAlt: "滑動卡片：左滑跳過、右滑收藏",
+    gallery: [
+      { src: "/projects/foodtinder-details-16x9.webp", alt: "餐廳詳情與地圖、收藏清單、搜尋篩選設定" },
+    ],
+  },
+  {
     id: "skynet",
     title: "SkyNet",
     shortTitle: "SkyNet",
