@@ -160,6 +160,24 @@ export const projects: Project[] = [
       { src: "/projects/foodtinder-details-16x9.webp", alt: "餐廳詳情與地圖、收藏清單、搜尋篩選設定" },
     ],
   },
+  {
+    id: "dorm-inspection-reservation",
+    title: "宿舍預約檢查系統",
+    shortTitle: "宿舍檢查",
+    yearMonth: "2025-06",
+    summary: "學生線上預約退宿檢查，檢查人員登入後登記結果，雙方都能隨時查看進度。",
+    about:
+      "網站前端課程的期末專題。退宿前的房間檢查原本靠人工安排，容易遺漏，也不容易查到結果，因此把預約、登記與查詢都搬到線上。",
+    highlights: [
+      "學生免登入，依序選擇棟別、樓層與房號就能送出預約",
+      "檢查人員登入後標記合格或不合格，系統同時記錄是誰檢查的",
+      "預約清單可依等待檢查、合格與不合格篩選",
+    ],
+    tech: ["Next.js", "Express", "MongoDB", "Zustand", "TypeScript", "React", "Node.js", "Tailwind CSS"],
+    githubUrl: "https://github.com/Yizhe0407/web_final",
+    imageSrc: "/projects/dorm-inspection-16x9.webp",
+    imageAlt: "預約清單、選擇房間，以及檢查人員登記結果的畫面",
+  },
 ];
 
 export function getProjectImages(project: Project): ProjectImage[] {
