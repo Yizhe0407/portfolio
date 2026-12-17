@@ -31,7 +31,7 @@ export const projects: Project[] = [
     id: "taiwanese-voice-bus-assistant",
     title: "台語即時語音公車助理",
     shortTitle: "台語公車助理",
-    yearMonth: "2026-09",
+    yearMonth: "2026-11",
     summary:
       "AI 模型全在本機運作的台語語音公車助理，長者在站牌前用台語提問，系統以台語語音回答到站資訊。",
     about:
