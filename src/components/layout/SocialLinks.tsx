@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import CopyIcon from "@/components/ui/CopyIcon";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { socialLinks } from "@/lib/social-links";
 import { cn } from "@/lib/utils";
@@ -28,16 +28,18 @@ export default function SocialLinks({ linkClassName, iconSize, strokeWidth }: So
               title={copied ? "Copied!" : label}
               className={cn(linkClassName, "relative")}
             >
-              {copied ? (
-                <Check size={iconSize} strokeWidth={strokeWidth} />
-              ) : (
+              <CopyIcon copied={copied} size={iconSize} strokeWidth={strokeWidth}>
                 <Icon size={iconSize} strokeWidth={strokeWidth} />
-              )}
-              {copied && (
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-box bg-ink px-2 py-1 text-xs text-white">
-                  Copied!
-                </span>
-              )}
+              </CopyIcon>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-box bg-ink px-2 py-1 text-xs text-white transition duration-200 motion-reduce:transition-none",
+                  !copied && "translate-y-2 opacity-0"
+                )}
+              >
+                Copied!
+              </span>
             </button>
           );
         }

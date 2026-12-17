@@ -3,7 +3,9 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import ProjectCard from "@/components/project/ProjectCard";
+import { filterItemMotion } from "./filter-motion";
 import NewStamp from "./NewStamp";
 import ProjectTimeline from "./ProjectTimeline";
 import AnimatedSection from "@/components/ui/AnimatedSection";
@@ -63,7 +65,7 @@ export default function ProjectsSection() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <AnimatedSection className="flex flex-col gap-10 motion-safe:delay-60 sm:gap-12">
         <div className="flex flex-col-reverse gap-4 pb-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-wrap gap-1.5">
@@ -106,19 +108,26 @@ export default function ProjectsSection() {
         </div>
 
         <div
-          key={`${activeTag}-${view}`}
+          key={view}
           className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
         >
           {view === "timeline" ? (
             <ProjectTimeline projects={filtered} newestId={newestId} onOpen={openProject} />
           ) : (
-            <div className="grid gap-5 lg:grid-cols-2">
-              {filtered.map((project) => (
-                <div key={project.id} className="relative">
-                  <ProjectCard project={project} onOpen={openProject} titleAs="h2" />
-                  {project.id === newestId ? <NewStamp /> : null}
-                </div>
-              ))}
+            <div className="relative grid gap-5 lg:grid-cols-2">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {filtered.map((project) => (
+                  <motion.div
+                    key={project.id}
+                    {...filterItemMotion}
+                    layoutDependency={activeTag}
+                    className="relative"
+                  >
+                    <ProjectCard project={project} onOpen={openProject} titleAs="h2" />
+                    {project.id === newestId ? <NewStamp /> : null}
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </div>
           )}
         </div>
@@ -129,6 +138,6 @@ export default function ProjectsSection() {
         project={activeProject}
         onClose={closeProject}
       />
-    </>
+    </MotionConfig>
   );
 }
