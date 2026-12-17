@@ -4,6 +4,7 @@ import SectionDivider from "@/components/layout/SectionDivider";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import ProjectsSection from "./_components/ProjectsSection";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { buildBreadcrumbJsonLd } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
@@ -29,7 +30,10 @@ export const metadata: Metadata = {
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd("Projects", "/project");
 
-export default function Project() {
+export default async function Project() {
+  // Render per request so the first HTML already matches the ?tech= filter
+  await connection();
+
   return (
     <div className="min-h-screen">
       <script

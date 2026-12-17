@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Github, Globe2, X } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +36,7 @@ export default function ProjectDialog({
   onClose,
 }: ProjectDialogProps) {
   const isDesktop = useMediaQuery("(min-width: 640px)");
+  const openerRef = useRef<Element | null>(null);
 
   if (!project) return null;
 
@@ -117,10 +119,21 @@ export default function ProjectDialog({
     if (!value) onClose();
   };
 
+  // Radix only returns focus to a DialogTrigger, and this dialog is opened from code
+  const returnFocus = {
+    onOpenAutoFocus: () => {
+      openerRef.current = document.activeElement;
+    },
+    onCloseAutoFocus: () => {
+      if (openerRef.current instanceof HTMLElement) openerRef.current.focus({ preventScroll: true });
+    },
+  };
+
   if (isDesktop) {
     return (
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
+          {...returnFocus}
           className="comic flex max-h-[85dvh] flex-col gap-0 rounded-[var(--dialog-radius)] p-0 shadow-none [--dialog-radius:var(--radius-card)] sm:max-w-[min(48rem,100%_-_2rem)]"
           showCloseButton={false}
         >
@@ -139,7 +152,7 @@ export default function ProjectDialog({
 
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
-      <DrawerContent className="border-ink p-0 data-[vaul-drawer-direction=bottom]:border-t-2">
+      <DrawerContent {...returnFocus} className="border-ink p-0 data-[vaul-drawer-direction=bottom]:border-t-2">
         <div className="shrink-0 px-5 pb-4 pt-3">
           <DrawerTitle className={titleClassName}>{project.title}</DrawerTitle>
         </div>

@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Marquee from "react-fast-marquee";
 import TechFlipCard from "./TechFlipCard";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useProjectDialog } from "@/hooks/use-project-dialog";
+import type { Project } from "@/data/projects";
 import { IconType } from "react-icons";
 import {
   SiDocker,
@@ -25,6 +28,8 @@ import {
   SiUbuntu,
   SiVuedotjs,
 } from "react-icons/si";
+
+const ProjectDialog = dynamic(() => import("@/components/project/ProjectDialog"), { ssr: false });
 
 type TechItem = {
   label: string;
@@ -56,17 +61,18 @@ const bottomRow: TechItem[] = [
   { label: "Grafana", Icon: SiGrafana, color: "#F46800" },
 ];
 
-function MarqueeRow({
-  items,
-  direction,
-  speed,
-}: {
+type MarqueeRowProps = {
   items: TechItem[];
   direction: "left" | "right";
   speed: number;
-}) {
+  openLabel: string | null;
+  onOpenChange: (label: string | null) => void;
+  onOpenProject: (project: Project) => void;
+};
+
+function MarqueeRow({ items, direction, speed, openLabel, onOpenChange, onOpenProject }: MarqueeRowProps) {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [open, setOpen] = useState<string | null>(null);
+  const hasOpenCard = items.some((item) => item.label === openLabel);
 
   return (
     <Marquee
@@ -74,15 +80,17 @@ function MarqueeRow({
       speed={speed}
       gradient={false}
       autoFill
-      play={!reduceMotion && open === null}
+      play={!reduceMotion && !hasOpenCard}
     >
       <div className="flex gap-8 pr-8">
         {items.map((item) => (
           <TechFlipCard
             key={item.label}
             {...item}
-            open={open === item.label}
-            onToggle={() => setOpen((value) => (value === item.label ? null : item.label))}
+            open={item.label === openLabel}
+            onOpen={() => onOpenChange(item.label)}
+            onClose={() => onOpenChange(null)}
+            onOpenProject={onOpenProject}
           />
         ))}
       </div>
@@ -91,10 +99,30 @@ function MarqueeRow({
 }
 
 export default function HeroCarousel() {
+  const [openLabel, setOpenLabel] = useState<string | null>(null);
+  const { activeProject, open: dialogOpen, openProject, closeProject } = useProjectDialog();
+
+  useEffect(() => {
+    if (!openLabel || dialogOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const card = event.target instanceof Element && event.target.closest("[data-tech-card]");
+      if (!card) setOpenLabel(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [openLabel, dialogOpen]);
+
+  const row = {
+    openLabel,
+    onOpenChange: setOpenLabel,
+    onOpenProject: openProject,
+  };
+
   return (
     <div className="flex w-full flex-col gap-8">
-      <MarqueeRow items={topRow} direction="left" speed={32} />
-      <MarqueeRow items={bottomRow} direction="right" speed={34} />
+      <MarqueeRow items={topRow} direction="left" speed={32} {...row} />
+      <MarqueeRow items={bottomRow} direction="right" speed={34} {...row} />
+      <ProjectDialog open={dialogOpen} project={activeProject} onClose={closeProject} />
     </div>
   );
 }

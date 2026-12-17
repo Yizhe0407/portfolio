@@ -1,23 +1,46 @@
-import type { CSSProperties } from "react";
+import { useRef } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { IconType } from "react-icons";
 
 import { projects } from "@/data/projects";
+import type { Project } from "@/data/projects";
+import { projectsHref } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
 const cardClassName =
   "comic flex h-[108px] w-[108px] select-none flex-col items-center justify-center gap-2 rounded-card bg-white md:h-[140px] md:w-[140px] md:gap-4 lg:h-[160px] lg:w-[160px]";
+
+const backRowClassName =
+  "flex w-full flex-1 cursor-pointer items-center justify-center gap-1 rounded-box px-1 transition-colors hover:bg-white/15 focus-visible:bg-white/15";
+
+const visibleCount = 2;
 
 type TechFlipCardProps = {
   label: string;
   Icon: IconType;
   color: string;
   open: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
+  onClose: () => void;
+  onOpenProject: (project: Project) => void;
 };
 
-export default function TechFlipCard({ label, Icon, color, open, onToggle }: TechFlipCardProps) {
+export default function TechFlipCard({
+  label,
+  Icon,
+  color,
+  open,
+  onOpen,
+  onClose,
+  onOpenProject,
+}: TechFlipCardProps) {
+  const frontRef = useRef<HTMLButtonElement>(null);
+  const backRef = useRef<HTMLDivElement>(null);
   const usedIn = projects.filter((project) => project.tech.includes(label));
-  const listed = usedIn.slice(0, usedIn.length > 3 ? 2 : 3);
+  const hiddenCount = usedIn.length - visibleCount;
   const brandColor = { "--brand-color": color } as CSSProperties;
 
   const front = (
@@ -37,36 +60,69 @@ export default function TechFlipCard({ label, Icon, color, open, onToggle }: Tec
     );
   }
 
+  // flushSync: the side taking focus must be rendered and enabled first
+  const flipOpen = () => {
+    flushSync(onOpen);
+    backRef.current?.focus({ preventScroll: true });
+  };
+
+  const flipBack = (event: KeyboardEvent) => {
+    if (event.key !== "Escape") return;
+    flushSync(onClose);
+    frontRef.current?.focus({ preventScroll: true });
+  };
+
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-expanded={open}
-      aria-label={open ? `${label}: ${usedIn.map((p) => p.title).join(", ")}` : `${label}, show related projects`}
-      style={brandColor}
-      className={cn(cardClassName, "group relative cursor-pointer", open ? "bg-ink" : "comic-lift")}
-    >
+    <div data-tech-card className="relative">
+      <button
+        ref={frontRef}
+        type="button"
+        inert={open}
+        onClick={flipOpen}
+        aria-expanded={open}
+        aria-label={`${label}, show related projects`}
+        style={brandColor}
+        className={cn(cardClassName, "comic-lift group relative cursor-pointer")}
+      >
+        {front}
+        <span
+          aria-hidden="true"
+          className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red md:top-3 md:right-3"
+        />
+      </button>
+
       {open ? (
-        <span className="flex flex-col items-center gap-1.5 px-2 text-center text-white motion-safe:animate-in motion-safe:fade-in">
-          <span className="text-[11px] text-zinc-300 md:text-xs">Used in {usedIn.length} {usedIn.length === 1 ? "project" : "projects"}</span>
-          {listed.map((project) => (
-            <span key={project.id} className="line-clamp-1 text-[11px] leading-4 md:text-[13px] md:leading-5">
-              {project.title}
-            </span>
+        <div
+          // Fades with a transition: the marquee pauses every div animation inside it while hovered
+          ref={backRef}
+          role="group"
+          tabIndex={-1}
+          onKeyDown={flipBack}
+          aria-label={`Projects using ${label}`}
+          className="absolute inset-0 flex select-none flex-col rounded-card bg-ink outline-none p-2 text-[13px] font-semibold text-white transition-opacity duration-150 motion-safe:starting:opacity-0 md:p-3 md:text-sm lg:text-[15px]"
+        >
+          {usedIn.slice(0, visibleCount).map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => onOpenProject(project)}
+              className={backRowClassName}
+            >
+              {project.shortTitle}
+            </button>
           ))}
-          {usedIn.length > listed.length ? (
-            <span className="text-[11px] text-zinc-300 md:text-xs">+{usedIn.length - listed.length} more</span>
+          {hiddenCount > 0 ? (
+            <Link
+              href={projectsHref(label)}
+              className={cn(backRowClassName, "text-xs font-normal text-zinc-300 hover:text-white md:text-[13px]")}
+            >
+              +{hiddenCount} more
+              <ArrowRight aria-hidden="true" size={12} />
+            </Link>
           ) : null}
-        </span>
-      ) : (
-        <>
-          {front}
-          <span
-            aria-hidden="true"
-            className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red md:top-3 md:right-3"
-          />
-        </>
-      )}
-    </button>
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -4,6 +4,8 @@ type ImagePath = `/projects/${string}.${"webp" | "jpg"}`;
 export type Project = {
   id: string;
   title: string;
+  // For tight spots such as the home page tech cards
+  shortTitle: string;
   yearMonth: string;
   summary: string;
   about: string;
@@ -28,6 +30,7 @@ export const projects: Project[] = [
   {
     id: "taiwanese-voice-bus-assistant",
     title: "台語即時語音公車助理",
+    shortTitle: "台語公車助理",
     yearMonth: "2026-09",
     summary:
       "AI 模型全在本機運作的台語語音公車助理，長者在站牌前用台語提問，系統以台語語音回答到站資訊。",
@@ -52,6 +55,7 @@ export const projects: Project[] = [
   {
     id: "dam-digital-asset-management",
     title: "DAM 數位資產管理系統",
+    shortTitle: "DAM",
     yearMonth: "2026-12",
     summary:
       "產學合作的企業圖片資產管理平台，整合多模態 LLM 自動標註屬性、AI 圖像生成與用量成本追蹤。",
@@ -79,6 +83,7 @@ export const projects: Project[] = [
   {
     id: "e-portfolios-in-health-profession-education",
     title: "健康照護整合學習歷程平台",
+    shortTitle: "學習歷程平台",
     yearMonth: "2026-02",
     summary:
       "與聯新醫院產學合作的醫療教育學習平台，涵蓋課程、測驗、問卷與 EPA、Mini-CEX 臨床技能評量。",
@@ -98,6 +103,7 @@ export const projects: Project[] = [
   {
     id: "mega-line-reserve",
     title: "Mega Line Reserve",
+    shortTitle: "Mega Line",
     yearMonth: "2026-01",
     summary:
       "基於 LINE LIFF 的預約管理系統，顧客在 LINE 內預約，商家在後台管理時段。",
@@ -112,6 +118,7 @@ export const projects: Project[] = [
   {
     id: "skynet",
     title: "SkyNet",
+    shortTitle: "SkyNet",
     yearMonth: "2024-06",
     summary: "自訂關注地區的天氣清單，查看每日天氣預報。",
     about:
