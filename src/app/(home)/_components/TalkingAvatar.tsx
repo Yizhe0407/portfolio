@@ -28,7 +28,7 @@ export default function TalkingAvatar() {
           onClick={() => setIndex((value) => (value + 1) % lines.length)}
           whileTap={{ scale: 0.92, rotate: -5 }}
           transition={{ type: "spring", stiffness: 500, damping: 12 }}
-          className="comic comic-lift relative h-33 w-33 shrink-0 cursor-pointer select-none overflow-hidden rounded-full bg-white lg:h-52 lg:w-52"
+          className="comic comic-lift relative h-33 w-33 shrink-0 select-none overflow-hidden rounded-full bg-white lg:h-52 lg:w-52"
         >
           <Image
             src={siteConfig.avatar}

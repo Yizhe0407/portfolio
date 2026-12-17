@@ -26,7 +26,7 @@ export default function SocialLinks({ linkClassName, iconSize, strokeWidth }: So
               onClick={() => copy(email)}
               aria-label={copied ? "Email copied!" : `Copy ${label}`}
               title={copied ? "Copied!" : label}
-              className={cn(linkClassName, "relative cursor-pointer")}
+              className={cn(linkClassName, "relative")}
             >
               {copied ? (
                 <Check size={iconSize} strokeWidth={strokeWidth} />

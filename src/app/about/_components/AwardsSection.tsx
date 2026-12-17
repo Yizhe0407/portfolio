@@ -19,7 +19,7 @@ export default function AwardsSection() {
               tilts[index % tilts.length]
             )}
           >
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
+            <summary className="flex list-none items-start justify-between gap-3 select-none [&::-webkit-details-marker]:hidden">
               <span className="flex flex-col gap-1">
                 <span className="font-comic text-xs font-bold text-zinc-500">{contest.year}</span>
                 <span className={cn("text-2xl font-bold", contest.place === 1 ? "text-red" : "text-ink")}>

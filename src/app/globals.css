@@ -68,6 +68,11 @@
   body {
     @apply bg-background font-sans text-foreground;
   }
+  /* Tailwind v4 leaves buttons with the default arrow cursor */
+  button:enabled,
+  summary {
+    cursor: pointer;
+  }
 }
 
 @utility comic {

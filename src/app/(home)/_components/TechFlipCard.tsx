@@ -14,7 +14,7 @@ const cardClassName =
   "comic flex h-[140px] w-[140px] select-none flex-col items-center justify-center gap-4 rounded-card bg-white lg:h-[160px] lg:w-[160px]";
 
 const backRowClassName =
-  "flex w-full flex-1 cursor-pointer items-center justify-center gap-1 rounded-box px-1 transition-colors hover:bg-white/15 focus-visible:bg-white/15";
+  "flex w-full flex-1 items-center justify-center gap-1 rounded-box px-1 transition-colors hover:bg-white/15 focus-visible:bg-white/15";
 
 const visibleCount = 2;
 
@@ -82,7 +82,7 @@ export default function TechFlipCard({
         aria-expanded={open}
         aria-label={`${label}, show related projects`}
         style={brandColor}
-        className={cn(cardClassName, "comic-lift group relative cursor-pointer")}
+        className={cn(cardClassName, "comic-lift group relative")}
       >
         {front}
         <span
