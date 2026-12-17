@@ -118,13 +118,25 @@ export const projects: Project[] = [
     shortTitle: "Mega Line",
     yearMonth: "2026-01",
     summary:
-      "基於 LINE LIFF 的預約管理系統，顧客在 LINE 內預約，商家在後台管理時段。",
+      "汽車保養廠的 LINE 預約系統，顧客在 LINE 內選擇服務與時段，店家在後台管理服務項目與名額。",
     about:
-      "整合 LINE LIFF 的預約管理平台。顧客在 LINE 內完成預約並收到自動通知，商家在後台管理營業時段與資源。",
+      "為汽車保養廠獨立開發的預約系統。以 LINE LIFF 登入，顧客不必另外下載 App 或註冊帳密，在 LINE 內四個步驟就能完成預約，聊天室也會留下預約明細。",
+    highlights: [
+      "名額檢查與預約寫入放在同一筆資料庫交易，多人同時搶同一時段也不會超收",
+      "顧客可自行修改或取消預約，異動內容同樣以 LINE 訊息通知",
+      "店家可設定每週的可預約時段與名額，並一次複製到其他天",
+      "預約時間過後由排程自動標記完成，資料庫每日自動備份",
+    ],
     tech: ["Next.js", "MySQL", "Docker", "Node.js", "TypeScript", "React", "Express", "Prisma", "Tailwind CSS"],
     githubUrl: "https://github.com/Yizhe0407/mega-line-reserve",
     liveUrl: "https://mega.yizhe.dev",
-    imageSrc: "/projects/mega-16x9.webp",
+    imageSrc: "/projects/mega-iphone-booking-16x9.webp",
+    imageAlt: "預約流程：選擇服務、挑選日期時段並確認",
+    gallery: [
+      { src: "/projects/mega-iphone-history-16x9.webp", alt: "預約紀錄：查看詳情並自行修改或取消" },
+      { src: "/projects/mega-time-slots-16x9.webp", alt: "後台時段管理：每週可預約時段與名額" },
+      { src: "/projects/mega-services-16x9.webp", alt: "後台服務管理：服務項目、價格與所需時間" },
+    ],
     featured: true,
   },
   {
