@@ -160,18 +160,6 @@ export const projects: Project[] = [
       { src: "/projects/foodtinder-details-16x9.webp", alt: "餐廳詳情與地圖、收藏清單、搜尋篩選設定" },
     ],
   },
-  {
-    id: "skynet",
-    title: "SkyNet",
-    shortTitle: "SkyNet",
-    yearMonth: "2024-06",
-    summary: "自訂關注地區的天氣清單，查看每日天氣預報。",
-    about:
-      "可自訂關注地區的天氣清單，查看各地每日天氣預報。",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Vercel", "Clerk"],
-    githubUrl: "https://github.com/Yizhe0407/SkyNet",
-    liveUrl: "https://sky-net-steel.vercel.app/",
-  },
 ];
 
 export function getProjectImages(project: Project): ProjectImage[] {
