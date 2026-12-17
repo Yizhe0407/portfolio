@@ -89,18 +89,27 @@ export const projects: Project[] = [
     shortTitle: "學習歷程平台",
     yearMonth: "2026-02",
     summary:
-      "與聯新醫院產學合作的醫療教育學習平台，涵蓋課程、測驗、問卷與 EPA、Mini-CEX 臨床技能評量。",
+      "與聯新醫院產學合作的醫療教育學習平台，涵蓋課程、測驗、問卷、Mini-CEX 評分與 EPA 信任等級。",
     about:
-      "與聯新醫院產學合作的醫療教育訓練平台，涵蓋課程、測驗、問卷、EPA 與 Mini-CEX 臨床技能評量、點名與數位證書，由兩人團隊開發。",
+      "讓醫院把臨床教學的課程、測驗、評量與證書集中管理的平台，與聯新醫院產學合作，由兩人團隊開發，我負責測驗、問卷、點名、成績與證書等系統。教師以 Mini-CEX 評分並記錄 EPA 信任等級，系統再彙整成每位學員的能力成長曲線。",
     highlights: [
-      "建立 monorepo 並將全專案遷移到 TypeScript，前後端共用 Zod 驗證",
-      "改用 httpOnly Cookie 驗證並加密個資欄位，上線前依程式碼稽核修補安全問題",
-      "導入 Redis 快取、分散式鎖與跨實例限流",
-      "開發邀請註冊、成績管理、資料匯出與 PDF 證書批次發證，以 Nginx、MinIO 與 Docker 部署",
+      "測驗支援限時與防作弊，問卷自動統計每題的回覆分布",
+      "證書可自訂版面並批次發放，重複操作不會重複發證",
+      "一鍵複製整門課程，包含課堂、教材、測驗、問卷、EPA 與評量表",
+      "以 Redis 快取常用資料，並用分散式鎖避免排程重複執行",
+      "以 monorepo 整合前後端，共用 TypeScript 型別與 Zod 驗證規則",
     ],
     tech: ["Next.js", "Express", "Prisma", "MySQL", "Redis", "Zod", "MinIO", "Docker", "Nginx", "TypeScript", "React", "Node.js", "Tailwind CSS"],
     liveUrl: "https://www.ennova.today/mls",
     imageSrc: "/projects/ennova-16x9.webp",
+    imageAlt: "課程列表：課程狀態、報名期間與選課條件",
+    gallery: [
+      { src: "/projects/ennova-mini-cex-16x9.webp", alt: "Mini-CEX 評分：各項臨床技能分數與 EPA 信任等級" },
+      { src: "/projects/ennova-epa-growth-16x9.webp", alt: "EPA 能力分析：學員半年的成長曲線與核心能力雷達圖" },
+      { src: "/projects/ennova-grades-16x9.webp", alt: "成績總覽：評量、EPA、測驗、問卷與點名彙整在同一張表" },
+      { src: "/projects/ennova-survey-stats-16x9.webp", alt: "問卷統計：逐題顯示回覆分布" },
+      { src: "/projects/ennova-certificate-16x9.webp", alt: "學員完成課程後領取的數位結業證書" },
+    ],
     featured: true,
   },
   {
