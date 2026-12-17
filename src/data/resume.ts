@@ -93,7 +93,7 @@ export const resumeExperience: ResumeExperience[] = [
 
 export const resumeEducation: ResumeEducation[] = [
   {
-    school: "National Yunlin University",
+    school: "National Yunlin University of Science and Technology",
     degree: "Computer Science and Information Engineering",
     period: "2023 - 2027",
     highlights: [],

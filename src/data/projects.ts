@@ -1,3 +1,6 @@
+// 只收站內的點陣圖：SVG 與外部圖不會經過 Next 壓縮，曾因此載入 9 MB 的封面
+type ImagePath = `/projects/${string}.${"webp" | "jpg"}`;
+
 export type Project = {
   id: string;
   title: string;
@@ -9,14 +12,14 @@ export type Project = {
   githubUrl?: string;
   liveUrl?: string;
   // 封面與圖庫一律 16:9（建議 1920×1080）。換圖要改檔名，Next 圖片快取以網址為準，同名會顯示舊圖
-  imageSrc?: string;
+  imageSrc?: ImagePath;
   imageAlt?: string;
   gallery?: ProjectImage[];
   featured?: boolean;
 };
 
 export type ProjectImage = {
-  src: string;
+  src: ImagePath;
   alt: string;
 };
 
@@ -35,7 +38,7 @@ export const projects: Project[] = [
       "支援在系統播報途中直接插話",
       "另有即時到站看板，以及結合 OpenTripPlanner 與 MOOVO 公共自行車站點的地圖路線規劃",
     ],
-    tech: ["PyTorch", "Piper (VITS)", "Qwen3.5-4B", "FastAPI", "Vue", "WebRTC", "OpenTripPlanner"],
+    tech: ["PyTorch", "Piper (VITS)", "Qwen3.5-4B", "FastAPI", "Vue", "TypeScript", "WebRTC", "OpenTripPlanner"],
     githubUrl: "https://github.com/Yizhe0407/taigi-agent",
     imageSrc: "/projects/taigi-home-16x9.jpg",
     imageAlt: "Kiosk 首頁：下一班車與本站今日班次",
@@ -60,7 +63,7 @@ export const projects: Project[] = [
       "AI 辨識與生成可分別切換 OpenAI、Gemini，後台依模型單價統計每日成本",
       "屬性字典以 Excel 匯入並分版本發布，每張圖片的屬性修改都可對照前後差異",
     ],
-    tech: ["React", "Fastify", "PostgreSQL", "Drizzle ORM", "BullMQ", "Redis", "OpenAI", "Gemini", "Playwright", "Grafana", "Docker"],
+    tech: ["React", "Fastify", "PostgreSQL", "Drizzle ORM", "BullMQ", "Redis", "OpenAI", "Gemini", "Playwright", "Grafana", "Docker", "TypeScript", "Node.js", "Tailwind CSS"],
     imageSrc: "/projects/dam-library-16x9.webp",
     imageAlt: "圖片庫：資料夾樹、群組與圖片格狀檢視",
     gallery: [
@@ -86,7 +89,7 @@ export const projects: Project[] = [
       "導入 Redis 快取、分散式鎖與跨實例限流",
       "開發邀請註冊、成績管理、資料匯出與 PDF 證書批次發證，以 Nginx、MinIO 與 Docker 部署",
     ],
-    tech: ["Next.js", "Express", "Prisma", "MySQL", "Redis", "Zod", "MinIO", "Docker"],
+    tech: ["Next.js", "Express", "Prisma", "MySQL", "Redis", "Zod", "MinIO", "Docker", "Nginx", "TypeScript", "React", "Node.js", "Tailwind CSS"],
     liveUrl: "https://www.ennova.today/mls",
     imageSrc: "/projects/ennova-16x9.webp",
     featured: true,
@@ -99,10 +102,10 @@ export const projects: Project[] = [
       "基於 LINE LIFF 的預約管理系統，顧客在 LINE 內預約，商家在後台管理時段。",
     about:
       "整合 LINE LIFF 的預約管理平台。顧客在 LINE 內完成預約並收到自動通知，商家在後台管理營業時段與資源。",
-    tech: ["Next.js", "MySQL", "Docker", "Node.js"],
+    tech: ["Next.js", "MySQL", "Docker", "Node.js", "TypeScript", "React", "Express", "Prisma", "Tailwind CSS"],
     githubUrl: "https://github.com/Yizhe0407/mega-line-reserve",
     liveUrl: "https://mega.yizhe.dev",
-    imageSrc: "https://portfolio-img.yizhe.dev/mega.svg",
+    imageSrc: "/projects/mega-16x9.webp",
     featured: true,
   },
   {
@@ -112,11 +115,19 @@ export const projects: Project[] = [
     summary: "自訂關注地區的天氣清單，查看每日天氣預報。",
     about:
       "可自訂關注地區的天氣清單，查看各地每日天氣預報。",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "Clerk"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "React", "Vercel", "Clerk"],
     githubUrl: "https://github.com/Yizhe0407/SkyNet",
     liveUrl: "https://sky-net-steel.vercel.app/",
   },
 ];
+
+export function getProjectImages(project: Project): ProjectImage[] {
+  if (!project.imageSrc) return [];
+  return [
+    { src: project.imageSrc, alt: project.imageAlt ?? project.title },
+    ...(project.gallery ?? []),
+  ];
+}
 
 export const featuredProjects = projects.filter((project) => project.featured);
 

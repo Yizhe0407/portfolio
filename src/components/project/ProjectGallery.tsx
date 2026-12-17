@@ -6,20 +6,19 @@ import type { KeyboardEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand } from "lucide-react";
 
 import ImageLightbox from "@/components/project/ImageLightbox";
-import type { Project, ProjectImage } from "@/data/projects";
+import { socialIconButtonVariants } from "@/components/ui/SocialIconButton";
+import { getProjectImages } from "@/data/projects";
+import type { Project } from "@/data/projects";
 import { snapTrackClassName, useSnapTrack } from "@/hooks/use-snap-track";
 import { cn } from "@/lib/utils";
 
-const arrowClassName =
-  "absolute top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 opacity-0 transition group-hover/gallery:opacity-100 hover:text-ink focus-visible:opacity-100 pointer-fine:flex";
+const arrowClassName = cn(
+  socialIconButtonVariants({ size: "sm" }),
+  "absolute top-1/2 hidden -translate-y-1/2 opacity-0 transition group-hover/gallery:opacity-100 focus-visible:opacity-100 pointer-fine:flex"
+);
 
 export default function ProjectGallery({ project }: { project: Project }) {
-  const images: ProjectImage[] = project.imageSrc
-    ? [
-        { src: project.imageSrc, alt: project.imageAlt ?? project.title },
-        ...(project.gallery ?? []),
-      ]
-    : [];
+  const images = getProjectImages(project);
   const [index, setIndex] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
   const { ref, onScroll, go } = useSnapTrack(images.length, setIndex);
@@ -68,7 +67,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
         ))}
       </div>
 
-      <span className="pointer-events-none absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-box border border-zinc-200 bg-white text-zinc-600 transition group-hover/gallery:text-ink">
+      <span className="comic pointer-events-none absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-box bg-white text-zinc-600 transition group-hover/gallery:text-ink">
         <Expand size={15} />
       </span>
 

@@ -16,6 +16,7 @@ const ProjectDialog = dynamic(
 );
 
 const ALL = "All";
+const COMMON_TAG_MIN = 3;
 
 const views = [
   { id: "timeline", label: "Timeline" },
@@ -31,14 +32,17 @@ for (const tag of sortedProjects.flatMap((p) => p.tech)) {
   tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
 }
 
-const tagsByCount = [...tagCounts.entries()].sort(([, a], [, b]) => b - a);
-const sharedTags = tagsByCount.filter(([, count]) => count > 1).map(([tag]) => tag);
-const otherTags = tagsByCount.filter(([, count]) => count === 1).map(([tag]) => tag);
+// 每個專案都有的標籤篩不出東西，不列出
+const tagsByCount = [...tagCounts.entries()]
+  .filter(([, count]) => count < projects.length)
+  .sort(([, a], [, b]) => b - a);
+const commonTags = tagsByCount.filter(([, count]) => count >= COMMON_TAG_MIN).map(([tag]) => tag);
+const otherTags = tagsByCount.filter(([, count]) => count < COMMON_TAG_MIN).map(([tag]) => tag);
 
 const chipClassName =
   "select-none rounded-full border-2 px-4 py-1.5 text-xs font-semibold transition-colors";
 const idleChipClassName =
-  "border-zinc-300 bg-white text-zinc-600 hover:border-ink hover:text-ink";
+  "border-ink bg-white text-ink hover:border-red";
 
 export default function ProjectsSection() {
   const { activeProject, open, openProject, closeProject } = useProjectDialog();
@@ -48,8 +52,8 @@ export default function ProjectsSection() {
   const newestId = sortedProjects[0]?.id;
 
   const visibleTags = showAllTags
-    ? [ALL, ...sharedTags, ...otherTags]
-    : [ALL, ...sharedTags, ...(otherTags.includes(activeTag) ? [activeTag] : [])];
+    ? [ALL, ...commonTags, ...otherTags]
+    : [ALL, ...commonTags, ...(otherTags.includes(activeTag) ? [activeTag] : [])];
 
   const filtered =
     activeTag === ALL

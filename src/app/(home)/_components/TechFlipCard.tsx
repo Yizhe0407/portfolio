@@ -17,6 +17,7 @@ type TechFlipCardProps = {
 
 export default function TechFlipCard({ label, Icon, color, open, onToggle }: TechFlipCardProps) {
   const usedIn = projects.filter((project) => project.tech.includes(label));
+  const listed = usedIn.slice(0, usedIn.length > 3 ? 2 : 3);
   const brandColor = { "--brand-color": color } as CSSProperties;
 
   const front = (
@@ -48,11 +49,14 @@ export default function TechFlipCard({ label, Icon, color, open, onToggle }: Tec
       {open ? (
         <span className="flex flex-col items-center gap-1.5 px-2 text-center text-white motion-safe:animate-in motion-safe:fade-in">
           <span className="text-[11px] text-zinc-300 md:text-xs">Used in {usedIn.length} {usedIn.length === 1 ? "project" : "projects"}</span>
-          {usedIn.slice(0, 3).map((project) => (
+          {listed.map((project) => (
             <span key={project.id} className="line-clamp-1 text-[11px] leading-4 md:text-[13px] md:leading-5">
               {project.title}
             </span>
           ))}
+          {usedIn.length > listed.length ? (
+            <span className="text-[11px] text-zinc-300 md:text-xs">+{usedIn.length - listed.length} more</span>
+          ) : null}
         </span>
       ) : (
         <>

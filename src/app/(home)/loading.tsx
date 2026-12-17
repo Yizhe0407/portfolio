@@ -12,20 +12,24 @@ export default function Loading() {
         <PageDivider />
 
         <SectionContainer className="flex flex-col">
-          <section className="relative z-10 flex flex-col items-start gap-7">
-            <Skeleton className="h-33 w-33 rounded-full" />
+          <section className="relative z-10 flex flex-col gap-7 lg:flex-row-reverse lg:items-center lg:justify-between">
+            <Skeleton className="h-33 w-33 shrink-0 rounded-full lg:mx-4 lg:mt-23 lg:h-52 lg:w-52" />
 
-            <div className="w-full max-w-xl space-y-3">
-              <Skeleton className="h-10 w-full max-w-[340px] sm:max-w-[420px]" />
-              <Skeleton className="h-10 w-[72%] max-w-[360px]" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-[84%]" />
-            </div>
+            <div className="flex w-full flex-col items-start gap-7">
+              <Skeleton className="h-9 w-72 rounded-full" />
 
-            <div className="flex flex-wrap items-center gap-3">
-              {Array.from({ length: 4 }).map((_, index) => (
-                <Skeleton key={index} className="h-11 w-11 rounded-box" />
-              ))}
+              <div className="w-full max-w-xl space-y-3">
+                <Skeleton className="h-10 w-full max-w-[340px] sm:max-w-[420px]" />
+                <Skeleton className="h-10 w-[72%] max-w-[360px]" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-[84%]" />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <Skeleton key={index} className="h-11 w-11 rounded-box" />
+                ))}
+              </div>
             </div>
           </section>
         </SectionContainer>
@@ -53,17 +57,13 @@ export default function Loading() {
 
         <PageDivider />
 
-        <SectionContainer className="flex flex-col gap-10 sm:gap-12">
-          <section className="mx-auto flex max-w-xl flex-col items-center gap-3 text-center sm:gap-4">
-            <Skeleton className="h-12 w-12 rounded-2xl" />
-            <div className="w-full space-y-3">
-              <Skeleton className="mx-auto h-8 w-64 sm:w-80" />
-              <Skeleton className="mx-auto h-4 w-full max-w-xl" />
-              <Skeleton className="mx-auto h-4 w-[84%] max-w-lg" />
-            </div>
-          </section>
+        <SectionContainer>
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+            <Skeleton className="h-8 w-48 sm:h-9 sm:w-56" />
+            <Skeleton className="h-9 w-40 rounded-box" />
+          </div>
 
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-2">
             <ProjectCardSkeleton />
             <ProjectCardSkeleton />
           </div>

@@ -27,7 +27,7 @@ type ProjectDialogProps = {
   onClose: () => void;
 };
 
-const titleClassName = "text-xl font-semibold text-ink sm:text-2xl";
+const titleClassName = "font-comic text-xl font-bold text-ink sm:text-2xl";
 
 export default function ProjectDialog({
   project,
@@ -71,9 +71,9 @@ export default function ProjectDialog({
   const projectDetails = (
     <div className="flex flex-col gap-5">
       <div className="space-y-2">
-        <h4 className="text-sm font-semibold text-ink sm:text-base">
+        <h3 className="font-comic text-base font-bold text-ink">
           About the Project
-        </h4>
+        </h3>
         <div>
           <p className="text-sm leading-7 text-zinc-500 sm:text-base">
             {project.about}

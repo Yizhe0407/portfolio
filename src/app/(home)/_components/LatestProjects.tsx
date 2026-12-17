@@ -1,8 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import ProjectCard from "@/components/project/ProjectCard";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import { outlineButtonVariants } from "@/components/ui/button";
 import { useProjectDialog } from "@/hooks/use-project-dialog";
 import { latestProjects } from "@/data/projects";
 
@@ -17,19 +20,16 @@ export default function LatestProjectsSection() {
   return (
     <>
       <AnimatedSection>
-      <section className="mx-auto flex max-w-xl flex-col items-center gap-3 text-center sm:gap-4">
-        <div className="space-y-3">
-          <h2 className="font-comic text-2xl font-bold text-ink sm:text-3xl">
-            Check out my latest projects
-          </h2>
-          <p className="text-sm leading-6 text-zinc-500 sm:text-base">
-            The two projects I&apos;ve worked on most recently.
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+          <h2 className="font-comic text-2xl font-bold text-ink sm:text-3xl">Latest projects</h2>
+          <Link href="/project" className={outlineButtonVariants({ size: "sm" })}>
+            View all projects
+            <ArrowRight size={14} />
+          </Link>
         </div>
-      </section>
       </AnimatedSection>
 
-      <div className="mt-10 grid gap-5 sm:mt-12 lg:grid-cols-2">
+      <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-2">
         {latestProjects.map((project, index) => (
           <AnimatedSection key={project.id} className={index > 0 ? "motion-safe:delay-80" : undefined}>
             <ProjectCard project={project} onOpen={openProject} />

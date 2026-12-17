@@ -1,7 +1,11 @@
-import Image from "next/image";
-import type { ElementType } from "react";
+"use client";
+
+import { useState } from "react";
+import type { ElementType, PointerEvent } from "react";
 import { ChevronRight } from "lucide-react";
 
+import CardPreview from "@/components/project/CardPreview";
+import { getProjectImages } from "@/data/projects";
 import type { Project } from "@/data/projects";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -23,25 +27,28 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const TitleTag: ElementType = titleAs;
   const hiddenTechCount = project.tech.length - visibleTechCount;
+  const images = getProjectImages(project);
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || images.length < 2) return;
+    const { left, width } = event.currentTarget.getBoundingClientRect();
+    const position = Math.floor(((event.clientX - left) / width) * images.length);
+    setHovered(true);
+    setIndex(Math.min(images.length - 1, Math.max(0, position)));
+  };
 
   return (
     <article
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setIndex(0)}
       className={cn(
         "comic comic-lift group relative flex h-full flex-col gap-3 rounded-card bg-white p-3.5",
         className
       )}
     >
-      {project.imageSrc ? (
-        <div className="relative aspect-video w-full overflow-hidden rounded-box border border-zinc-200 bg-zinc-100">
-          <Image
-            src={project.imageSrc}
-            alt={project.imageAlt ?? project.title}
-            fill
-            sizes="(min-width: 1024px) 360px, (min-width: 640px) 500px, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-          />
-        </div>
-      ) : null}
+      {images.length > 0 ? <CardPreview images={images} index={index} loadAll={hovered} /> : null}
 
       <div className="flex flex-1 flex-col gap-3 px-0.5">
         <div className="flex flex-col gap-1.5">
