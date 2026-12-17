@@ -39,7 +39,6 @@ export default function TalkingAvatar() {
         </motion.button>
 
         <div aria-live="polite" className="min-w-0 lg:flex lg:h-18 lg:items-end">
-          {/* key 讓每句都重新掛載，彈出動畫才會重播 */}
           <p
             key={index}
             className="comic relative rounded-card bg-white px-4 py-2.5 font-comic text-[15px] leading-snug font-bold text-balance text-ink motion-safe:animate-in motion-safe:zoom-in-90 motion-safe:duration-200 lg:text-center"

@@ -53,7 +53,6 @@ export default function ProjectCard({
       <div className="flex flex-1 flex-col gap-3 px-0.5">
         <div className="flex flex-col gap-1.5">
           <TitleTag className="flex items-start justify-between gap-2 text-[15px] font-semibold text-ink sm:text-[17px] lg:text-lg">
-            {/* after 撐滿整張卡片，整張可點但只有標題是按鈕 */}
             <button
               type="button"
               aria-haspopup="dialog"

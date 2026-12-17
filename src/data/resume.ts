@@ -16,7 +16,7 @@ export type ResumeSkillGroup = {
 export type ResumeExperience = {
   role: string;
   org: string;
-  // 首頁狀態列用的英文短稱
+  // Short English label for the home page status pill
   status: string;
   start: string;
   end: string;

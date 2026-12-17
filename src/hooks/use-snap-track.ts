@@ -3,7 +3,8 @@ import { useLayoutEffect, useRef } from "react";
 export const snapTrackClassName =
   "flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
 
-// 目前是第幾張只從捲動位置算；切換一律捲動軌道，避免狀態與捲動互相觸發
+// The index comes only from scroll position and navigation only scrolls the track,
+// so state and scroll never trigger each other
 export function useSnapTrack(
   count: number,
   onIndexChange: (index: number) => void,

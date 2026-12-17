@@ -15,7 +15,7 @@ export default function CardPreview({ images, index, loadAll }: CardPreviewProps
   return (
     <div className="flex flex-col gap-2">
       <div className="relative aspect-video w-full overflow-hidden rounded-box border border-zinc-200 bg-zinc-100">
-        {/* 封面一直墊在底下，其他圖還在下載時不會閃出空白 */}
+        {/* The cover stays visible so the card never flashes blank while other images load */}
         {[cover, ...(loadAll ? rest : [])].map((image, i) => (
           <Image
             key={image.src}

@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 
 const verticalDash = dashedRuleStyle(dashColor, 8, 10, "to bottom");
 
-// 每項畫上下兩段線，只連到方塊中心（top-3），頭尾不會多出一截
 const lineClassName = "absolute -left-[29px] w-0.5";
 
 export default function ExperienceSection() {

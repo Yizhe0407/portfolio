@@ -32,7 +32,6 @@ type TechItem = {
   color: string;
 };
 
-// 上排是寫程式用的技術，依語言、前端、後端、AI 排；下排依設計、資料庫、部署、維運排
 const topRow: TechItem[] = [
   { label: "JavaScript", Icon: SiJavascript, color: "#F7DF1E" },
   { label: "TypeScript", Icon: SiTypescript, color: "#3178C6" },

@@ -32,7 +32,6 @@ for (const tag of sortedProjects.flatMap((p) => p.tech)) {
   tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
 }
 
-// 每個專案都有的標籤篩不出東西，不列出
 const tagsByCount = [...tagCounts.entries()]
   .filter(([, count]) => count < projects.length)
   .sort(([, a], [, b]) => b - a);
@@ -113,7 +112,6 @@ export default function ProjectsSection() {
         </div>
         </div>
 
-        {/* 換標籤時用 key 重新掛載來淡入，不做位移動畫，卡片才不會互相飛越 */}
         <div
           key={`${activeTag}-${view}`}
           className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"

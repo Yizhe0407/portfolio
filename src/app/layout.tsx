@@ -8,7 +8,7 @@ import { zeroRightClassName } from "react-remove-scroll-bar/constants";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/site";
 
-// Footer 與 Drawer 用 env(safe-area-inset-bottom)，需要 viewport-fit=cover 才有值
+// Footer and Drawer use env(safe-area-inset-bottom), which is only set with viewport-fit=cover
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -90,7 +90,7 @@ export default function RootLayout({
       >
         <div className="relative min-h-screen">
           <DashedFrame />
-          {/* Dialog 鎖捲動時只補 body 的捲軸寬度，固定定位的 Navbar 要靠這個 class 才不會位移 */}
+          {/* Dialog scroll lock only pads the body for the scrollbar; the fixed Navbar needs this class to stay put */}
           <div className={`fixed inset-x-0 top-8 z-50 ${zeroRightClassName}`}>
             <Navbar />
           </div>

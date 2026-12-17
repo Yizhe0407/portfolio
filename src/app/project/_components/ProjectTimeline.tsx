@@ -9,7 +9,6 @@ import NewStamp from "./NewStamp";
 
 const verticalDash = dashedRuleStyle(dashColor, 8, 10, "to bottom");
 
-// 線分成每項的上下兩段，只連到方塊中心，第一項上方與最後一項下方不畫，線才不會超出頭尾
 const lineClassName = "absolute left-[6px] w-0.5 sm:left-[91px]";
 
 type ProjectTimelineProps = {

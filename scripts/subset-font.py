@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Subset jf-openhuninn to glyphs actually used in src/, then emit woff2.
 
-新增中文內容後需重跑：pnpm subset-font
-（缺字會 fallback 到 Comic Relief，視覺上會明顯不同，記得重跑）
+Rerun after adding Chinese content: pnpm subset-font
+(missing glyphs fall back to another font and look clearly different)
 
-Pipeline: fontTools subset → TTF → woff2_compress（系統 fontTools 無 brotli，
-故用 homebrew woff2_compress 做最後一步）
+Pipeline: fontTools subset → TTF → woff2_compress (the system fontTools has no
+brotli, so homebrew woff2_compress does the last step)
 """
 import glob
 import pathlib
@@ -17,10 +17,11 @@ SRC_FONT = ROOT / "src/assets/fonts/jf-openhuninn-2.1.ttf"
 OUT_TTF = ROOT / "src/assets/fonts/jf-openhuninn-2.1.subset.ttf"
 OUT_WOFF2 = ROOT / "src/assets/fonts/jf-openhuninn-2.1.subset.woff2"
 
-# 不掃 node_modules/.next，只掃站內會渲染的原始碼與資料
+# Only source and data the site renders, not node_modules or .next
 SCAN_PATTERNS = ["src/**/*.tsx", "src/**/*.ts", "src/**/*.css", "src/**/*.json", "src/**/*.md"]
 
-# 固定保留範圍：拉丁、標點、注音、CJK 標點、全形符號（未來內容常用，成本極小）
+# Always kept: Latin, punctuation, Bopomofo, CJK punctuation and full-width forms,
+# since future content is likely to use them and they cost little
 UNICODE_RANGES = "U+0020-00FF,U+2000-206F,U+3000-303F,U+3100-312F,U+FF00-FFEF"
 
 

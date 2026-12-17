@@ -1,4 +1,4 @@
-// 只收站內的點陣圖：SVG 與外部圖不會經過 Next 壓縮，曾因此載入 9 MB 的封面
+// No SVG: Next does not compress it, so visitors would download the full original
 type ImagePath = `/projects/${string}.${"webp" | "jpg"}`;
 
 export type Project = {
@@ -11,7 +11,8 @@ export type Project = {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
-  // 封面與圖庫一律 16:9（建議 1920×1080）。換圖要改檔名，Next 圖片快取以網址為準，同名會顯示舊圖
+  // Covers and gallery images are 16:9 (ideally 1920×1080). Rename the file when replacing one:
+  // Next caches by URL, so the same name keeps showing the old image
   imageSrc?: ImagePath;
   imageAlt?: string;
   gallery?: ProjectImage[];

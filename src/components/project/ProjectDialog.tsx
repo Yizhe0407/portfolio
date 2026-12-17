@@ -102,7 +102,7 @@ export default function ProjectDialog({
     <ScrollArea
       className="flex min-h-0 flex-1 flex-col"
       viewportClassName="min-h-0 flex-1"
-      // 底部留一個圓角的高度，捲軸才不會超出 Dialog 的圓角
+      // Leave one corner radius at the bottom so the scrollbar stays inside the rounded corner
       scrollbarClassName="mb-[var(--dialog-radius)]"
     >
       <div className="flex flex-col gap-5 px-5 pb-6 sm:gap-6 sm:px-6">

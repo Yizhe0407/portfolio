@@ -37,7 +37,7 @@
 }
 
 :root {
-  /* 與 blog 共用墨色與紅色，兩站看起來是同一家 */
+  /* Ink and red are shared with the blog so both sites look related */
   --ink: #2b2926;
   --red: #e04a2f;
   --radius: 0.625rem;
@@ -70,7 +70,6 @@
   }
 }
 
-/* 線稿框：墨色粗框，不加陰影；hover 時框變紅 */
 @utility comic {
   border: 2px solid var(--ink);
 }
