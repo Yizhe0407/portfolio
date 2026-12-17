@@ -44,7 +44,7 @@ export default function Loading() {
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={`${row}-${index}`}
-                    className="flex min-h-[108px] flex-col items-center justify-center gap-3 rounded-card border-2 border-zinc-200 bg-white p-4 md:min-h-[140px] lg:min-h-[160px]"
+                    className="flex min-h-[140px] flex-col items-center justify-center gap-3 rounded-card border-2 border-zinc-200 bg-white p-4 lg:min-h-[160px]"
                   >
                     <Skeleton className="h-10 w-10 rounded-2xl md:h-12 md:w-12" />
                     <Skeleton className="h-4 w-20" />

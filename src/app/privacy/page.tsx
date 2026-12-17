@@ -3,16 +3,15 @@ import type { Metadata } from "next";
 import PageDivider from "@/components/layout/PageDivider";
 import SectionContainer from "@/components/layout/SectionContainer";
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import { buildShareMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
 
 const description =
   "How yizhe.dev and blog.yizhe.dev handle analytics, email, and Google API data.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description,
-  alternates: {
-    canonical: "/privacy",
-  },
+  ...buildShareMetadata(`Privacy Policy | ${siteConfig.name}`, description, "/privacy"),
 };
 
 const sections = [

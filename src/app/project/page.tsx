@@ -5,7 +5,7 @@ import AnimatedSection from "@/components/ui/AnimatedSection";
 import ProjectsSection from "./_components/ProjectsSection";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { buildBreadcrumbJsonLd } from "@/lib/metadata";
+import { buildBreadcrumbJsonLd, buildShareMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 const description =
@@ -13,19 +13,7 @@ const description =
 
 export const metadata: Metadata = {
   title: "Projects",
-  description,
-  alternates: {
-    canonical: "/project",
-  },
-  openGraph: {
-    title: `Projects | ${siteConfig.name}`,
-    description,
-    url: "/project",
-  },
-  twitter: {
-    title: `Projects | ${siteConfig.name}`,
-    description,
-  },
+  ...buildShareMetadata(`Projects | ${siteConfig.name}`, description, "/project", "/project/opengraph-image"),
 };
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd("Projects", "/project");

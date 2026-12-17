@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 
+import { siteConfig } from "@/lib/site";
+
 const lines = [
   "Hi! Poke me.",
   "Hey, that tickles!",
@@ -29,7 +31,7 @@ export default function TalkingAvatar() {
           className="comic comic-lift relative h-33 w-33 shrink-0 cursor-pointer select-none overflow-hidden rounded-full bg-white lg:h-52 lg:w-52"
         >
           <Image
-            src="https://portfolio-img.yizhe.dev/avatar.png"
+            src={siteConfig.avatar}
             alt=""
             fill
             priority

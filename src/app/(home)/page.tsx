@@ -48,9 +48,9 @@ export default function Home() {
                   <h1
                     className="font-comic text-[34px] font-bold tracking-tight text-ink sm:text-[42px]"
                   >
-                    Hey, I&apos;m Liao Yizhe
+                    {siteConfig.headline[0]}
                     <br />
-                    Full-Stack Developer
+                    {siteConfig.headline[1]}
                   </h1>
                   <p className="max-w-xl text-sm leading-6 text-zinc-500 sm:text-base">
                     Building end-to-end products, from web platforms to speech AI.<br />
