@@ -21,6 +21,7 @@ const ProjectDialog = dynamic(
 
 const ALL = "All";
 const COMMON_TAG_MIN = 3;
+const COMMON_TAG_LIMIT = 6;
 
 const views = [
   { id: "timeline", label: "Timeline" },
@@ -39,6 +40,7 @@ for (const tag of sortedProjects.flatMap((p) => p.tech)) {
 const commonTags = [...tagCounts.entries()]
   .filter(([, count]) => count >= COMMON_TAG_MIN && count < projects.length)
   .sort(([, a], [, b]) => b - a)
+  .slice(0, COMMON_TAG_LIMIT)
   .map(([tag]) => tag);
 
 const chipClassName =
