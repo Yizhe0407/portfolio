@@ -13,6 +13,13 @@ export function dashedRuleStyle(
   };
 }
 
+// Starts with half a gap, so timeline segments meeting end to end keep the 8/10 rhythm.
+export function timelineDashStyle(direction: "to bottom" | "to top") {
+  return {
+    backgroundImage: `repeating-linear-gradient(${direction}, transparent 0 5px, ${dashColor} 5px 13px, transparent 13px 18px)`,
+  };
+}
+
 const horizontalDash = dashedRuleStyle(dashColor, 10, 14);
 
 type SectionDividerProps = {

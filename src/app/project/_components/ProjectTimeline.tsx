@@ -3,15 +3,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { dashColor, dashedRuleStyle } from "@/components/layout/SectionDivider";
+import { timelineDashStyle } from "@/components/layout/SectionDivider";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { filterItemMotion } from "./filter-motion";
 import NewStamp from "./NewStamp";
 
-const verticalDash = dashedRuleStyle(dashColor, 8, 10, "to bottom");
+const dashDown = timelineDashStyle("to bottom");
+const dashUp = timelineDashStyle("to top");
 
-const lineClassName = "absolute left-[6px] w-0.5 sm:left-[91px]";
+const lineClassName = "absolute left-1/2 w-0.5 -translate-x-1/2";
 
 type ProjectTimelineProps = {
   projects: Project[];
@@ -26,7 +27,7 @@ export default function ProjectTimeline({ projects, newestId, onOpen }: ProjectT
         {projects.map((project, index) => {
           const isNew = project.id === newestId;
           const nodeClassName = cn(
-            "h-3.5 w-3.5 rounded-[3px] border-2 border-ink",
+            "relative mt-[3px] h-3.5 w-3.5 rounded-[3px] border-2 border-ink sm:mt-0",
             isNew ? "bg-red" : "bg-white"
           );
           return (
@@ -34,38 +35,32 @@ export default function ProjectTimeline({ projects, newestId, onOpen }: ProjectT
               key={project.id}
               {...filterItemMotion}
               layoutDependency={projects}
-              className="relative flex flex-col gap-2 pl-7 sm:flex-row sm:items-center sm:gap-0 sm:pl-0"
+              className="grid grid-cols-[14px_1fr] gap-x-3.5 gap-y-2 sm:grid-cols-[auto_28px_1fr] sm:items-center sm:gap-0"
             >
-              {index > 0 ? (
-                <span
-                  aria-hidden="true"
-                  style={verticalDash}
-                  className={cn(lineClassName, "-top-6 h-[34px] sm:h-[calc(50%+1.5rem)]")}
-                />
-              ) : null}
-              {index < projects.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  style={verticalDash}
-                  className={cn(lineClassName, "top-2.5 -bottom-6 sm:top-1/2")}
-                />
-              ) : null}
-
               <time
                 dateTime={project.yearMonth}
-                className="relative font-comic text-sm leading-5 font-bold text-zinc-600 sm:w-[78px] sm:shrink-0 sm:text-right"
+                className="col-start-2 row-start-1 font-comic text-sm leading-5 font-bold text-zinc-600 tabular-nums sm:col-start-1"
               >
-                <span
-                  aria-hidden="true"
-                  className={cn(nodeClassName, "absolute top-[3px] -left-7 sm:hidden")}
-                />
                 {project.yearMonth.replace("-", ".")}
               </time>
-              <span aria-hidden="true" className="relative hidden w-7 shrink-0 justify-center sm:flex">
+
+              <span
+                aria-hidden="true"
+                className="relative col-start-1 row-span-2 row-start-1 flex justify-center self-stretch sm:col-start-2 sm:row-span-1 sm:items-center"
+              >
+                {index > 0 ? (
+                  <span
+                    style={dashDown}
+                    className={cn(lineClassName, "-top-6 h-[34px] sm:bottom-1/2 sm:h-auto")}
+                  />
+                ) : null}
+                {index < projects.length - 1 ? (
+                  <span style={dashUp} className={cn(lineClassName, "top-2.5 bottom-0 sm:top-1/2")} />
+                ) : null}
                 <span className={nodeClassName} />
               </span>
 
-              <article className="comic comic-lift group relative flex min-w-0 flex-1 items-center gap-4 rounded-card bg-white p-3">
+              <article className="comic comic-lift group relative col-start-2 row-start-2 flex min-w-0 items-center gap-4 rounded-card bg-white p-3 sm:col-start-3 sm:row-start-1">
                 {project.imageSrc ? (
                   <div className="relative hidden aspect-video w-36 shrink-0 overflow-hidden rounded-box border border-zinc-200 bg-zinc-100 sm:block">
                     <Image

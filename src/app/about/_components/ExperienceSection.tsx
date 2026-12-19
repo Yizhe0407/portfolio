@@ -1,8 +1,9 @@
-import { dashColor, dashedRuleStyle } from "@/components/layout/SectionDivider";
+import { timelineDashStyle } from "@/components/layout/SectionDivider";
 import { resumeExperience } from "@/data/resume";
 import { cn } from "@/lib/utils";
 
-const verticalDash = dashedRuleStyle(dashColor, 8, 10, "to bottom");
+const dashDown = timelineDashStyle("to bottom");
+const dashUp = timelineDashStyle("to top");
 
 const lineClassName = "absolute -left-[29px] w-0.5";
 
@@ -15,10 +16,10 @@ export default function ExperienceSection() {
         {resumeExperience.map((experience, index) => (
           <li key={experience.role} className="relative">
             {index > 0 ? (
-              <span aria-hidden="true" style={verticalDash} className={cn(lineClassName, "-top-8 h-11")} />
+              <span aria-hidden="true" style={dashDown} className={cn(lineClassName, "-top-8 h-11")} />
             ) : null}
             {index < resumeExperience.length - 1 ? (
-              <span aria-hidden="true" style={verticalDash} className={cn(lineClassName, "top-3 -bottom-8")} />
+              <span aria-hidden="true" style={dashUp} className={cn(lineClassName, "top-3 bottom-0")} />
             ) : null}
             <span
               aria-hidden="true"
