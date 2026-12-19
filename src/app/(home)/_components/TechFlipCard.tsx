@@ -10,8 +10,9 @@ import type { Project } from "@/data/projects";
 import { projectsHref } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
+// The icon inherits these fade vars, so the tint and icon color fade in and out together
 const cardClassName =
-  "comic flex h-[140px] w-[140px] select-none flex-col items-center justify-center gap-4 rounded-card bg-white lg:h-[160px] lg:w-[160px]";
+  "comic flex h-[140px] w-[140px] select-none flex-col items-center justify-center gap-4 rounded-card bg-white [--fade-time:1000ms] [--fade-delay:700ms] transition-colors duration-(--fade-time) delay-(--fade-delay) hover:bg-[color-mix(in_srgb,var(--brand-color)_8%,white)] hover:[--fade-time:300ms] hover:[--fade-delay:0ms] lg:h-[160px] lg:w-[160px]";
 
 const backRowClassName =
   "flex w-full flex-1 items-center justify-center gap-1 rounded-box px-1 transition-colors hover:bg-white/15 focus-visible:bg-white/15";
@@ -45,7 +46,7 @@ export default function TechFlipCard({
 
   const front = (
     <>
-      <Icon className="text-[44px] text-ink transition-colors duration-1000 delay-700 group-hover:text-[var(--brand-color)] group-hover:delay-0 group-hover:duration-300 lg:text-[56px]" />
+      <Icon className="text-[44px] text-ink transition-colors duration-(--fade-time) delay-(--fade-delay) group-hover:text-[var(--brand-color)] lg:text-[56px]" />
       <span className="font-comic text-[16px] font-bold text-ink lg:text-[18px]">
         {label}
       </span>
